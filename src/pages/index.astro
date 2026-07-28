@@ -109,6 +109,33 @@
           padding-bottom: 4rem;
         }
       }
+
+      .social-links {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 1.25rem;
+        font-family: "Arial Rounded MT", Arial, sans-serif;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #4f5d75;
+      }
+
+      .social-links a {
+        color: rgb(192, 60, 39);
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      .social-links a:hover {
+        color: rgb(168, 48, 30);
+      }
+
+      .social-links span {
+        color: rgb(192, 60, 39);
+      }
     </style>
   </head>
   <body>
@@ -124,6 +151,11 @@
 
     <footer>
       <a href="mailto:hello@burritobear.com" class="contact-btn">Contact Us</a>
+      <div class="social-links">
+        <a href="https://www.instagram.com/burritobearnyc" target="_blank" rel="noopener noreferrer">Insta</a>
+        <span>&bull;</span>
+        <a href="https://www.tiktok.com/@burritobearnyc" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </div>
     </footer>
   </body>
 </html>
