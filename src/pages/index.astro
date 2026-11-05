@@ -9,18 +9,19 @@
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="description" content="BurritoBear — coming to NYC, Fall 2026." />
-    <title>Coming Soon | BurritoBear</title>
+    <meta name="description" content="BurritoBear — OPEN NOW. HOURS: 8am-4pm M-F, 9am-4pm S-S" />
+    <title>Open Now | BurritoBear</title>
     <style>
       @font-face {
-        font-family: "Arial Rounded MT Bold";
+        font-family: "BurritoBear Rounded";
         src: url("https://framerusercontent.com/assets/fHsWfHwTENWdcAAAmGRGXFRi8q0.woff2") format("woff2");
+        font-style: normal;
+        font-weight: 400;
         font-display: swap;
       }
-      @font-face {
-        font-family: "Arial Rounded MT";
-        src: url("https://framerusercontent.com/assets/hg7D9AZ28jfQPmsy5H6jJ8gwRFA.woff2") format("woff2");
-        font-display: swap;
+
+      :root {
+        --brand-red: #ed1c24;
       }
 
       *, *::before, *::after {
@@ -35,13 +36,17 @@
 
       body {
         background: #fff;
-        color: #2d3142;
-        font-family: "Arial Rounded MT", "Arial Rounded MT Bold", Arial, sans-serif;
+        color: var(--brand-red);
+        font-family: "BurritoBear Rounded", "Arial Rounded MT Bold", Arial, sans-serif;
+        font-weight: 400;
+        font-kerning: normal;
+        letter-spacing: normal;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
         display: flex;
         flex-direction: column;
         min-height: 100vh;
+        min-height: 100svh;
       }
 
       main {
@@ -51,29 +56,32 @@
         align-items: center;
         justify-content: center;
         padding: 2rem 1.5rem;
-        gap: 1.25rem;
+        gap: clamp(1.5rem, 4vw, 3rem);
       }
 
-      .tagline {
-        font-family: "Arial Rounded MT", Arial, sans-serif;
-        font-size: 0.75rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: #4f5d75;
-        text-align: center;
+      .brand-logo {
+        display: block;
+        width: clamp(220px, 40vw, 340px);
+        max-width: 100%;
+        height: auto;
       }
 
-      .video-wrapper {
+      .opening-announcement {
         width: 100%;
         max-width: 860px;
-        border-radius: 12px;
-        overflow: hidden;
+        font-size: clamp(2.75rem, 5.5vw, 3.75rem);
+        font-weight: inherit;
+        line-height: 1.15;
+        color: var(--brand-red);
+        text-align: center;
+        text-wrap: balance;
       }
 
-      video {
+      .opening-details {
         display: block;
-        width: 100%;
-        height: auto;
+        margin-top: 0.75em;
+        font-size: 0.6em;
+        line-height: 1.4;
       }
 
       footer {
@@ -83,25 +91,27 @@
 
       .contact-btn {
         display: inline-block;
-        font-family: "Arial Rounded MT Bold", "Arial Rounded MT", Arial, sans-serif;
         font-size: 0.75rem;
-        letter-spacing: 0.06em;
         text-transform: uppercase;
         color: #fff;
-        background: rgb(192, 60, 39);
+        background: var(--brand-red);
         text-decoration: none;
         padding: 0.85rem 2.5rem;
         border-radius: 100px;
-        transition: background 0.2s ease, transform 0.15s ease;
+        transition: transform 0.15s ease;
       }
 
       .contact-btn:hover {
-        background: rgb(168, 48, 30);
         transform: translateY(-1px);
       }
 
       .contact-btn:active {
         transform: translateY(0);
+      }
+
+      .order-btn {
+        font-size: 1rem;
+        padding: 1.1rem 3.25rem;
       }
 
       @media (min-width: 768px) {
@@ -115,43 +125,33 @@
         justify-content: center;
         align-items: center;
         gap: 0.5rem;
-        margin-top: 1.25rem;
-        font-family: "Arial Rounded MT", Arial, sans-serif;
         font-size: 0.75rem;
-        letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: #4f5d75;
+        color: var(--brand-red);
       }
 
       .social-links a {
-        color: rgb(192, 60, 39);
+        color: inherit;
         text-decoration: none;
-        transition: color 0.2s ease;
       }
 
       .social-links a:hover {
-        color: rgb(168, 48, 30);
-      }
-
-      .social-links span {
-        color: rgb(192, 60, 39);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
       }
     </style>
   </head>
   <body>
     <main>
-      <div class="video-wrapper">
-        <video autoplay muted loop playsinline preload="auto">
-          <source src="/bearhomepage.mp4" type="video/mp4" />
-          <source src="/bearhomepage.webm" type="video/webm" />
-        </video>
-      </div>
-      <p class="tagline">Coming to NYC This Fall</p>
+      <img class="brand-logo" src="/bb-logo-s.svg" alt="BurritoBear" width="496" height="503" />
+      <h1 class="opening-announcement">OPEN NOW <span class="opening-details">380 BROOME ST<br />HOURS: 8am-4pm M-F, 9am-4pm S-S</span></h1>
+      <a href="https://order.toasttab.com/online/burrito-bear-380-broome-street" target="_blank" rel="noopener noreferrer" class="contact-btn order-btn">Order Pickup</a>
     </main>
 
     <footer>
-      <a href="mailto:hello@burritobear.com" class="contact-btn">Contact Us</a>
       <div class="social-links">
+        <a href="mailto:hello@burritobear.com">Contact Us</a>
+        <span>&bull;</span>
         <a href="https://www.instagram.com/burritobearnyc" target="_blank" rel="noopener noreferrer">Insta</a>
         <span>&bull;</span>
         <a href="https://www.tiktok.com/@burritobearnyc" target="_blank" rel="noopener noreferrer">TikTok</a>
