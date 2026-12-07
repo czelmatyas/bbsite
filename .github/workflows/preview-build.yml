@@ -1,0 +1,25 @@
+# Builds every pull request, forks included. Runs without secrets.
+name: Preview build
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: mkdir pr && echo "${{ github.event.pull_request.number }}" > pr/number.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pr
+          path: pr
