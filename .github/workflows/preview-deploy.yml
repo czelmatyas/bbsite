@@ -1,0 +1,48 @@
+# Deploys the built site to Cloudflare Pages and comments the link on the PR.
+# Runs separately from the build, so code from a fork never sees the token.
+name: Preview deploy
+on:
+  workflow_run:
+    workflows: [Preview build]
+    types: [completed]
+permissions:
+  actions: read
+  pull-requests: write
+jobs:
+  deploy:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - id: pr
+        run: |
+          n=$(cat pr/number.txt)
+          [[ "$n" =~ ^[0-9]+$ ]] || { echo "bad PR number"; exit 1; }
+          echo "number=$n" >> "$GITHUB_OUTPUT"
+          rm -rf site/_worker.js site/functions
+      - run: npx -y wrangler@4 pages project create bbsite-previews --production-branch=main || true
+      - id: deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=bbsite-previews --branch=pr-${{ steps.pr.outputs.number }}
+      - uses: actions/github-script@v7
+        env:
+          PR: ${{ steps.pr.outputs.number }}
+          URL: ${{ steps.deploy.outputs.pages-deployment-alias-url || steps.deploy.outputs.deployment-url }}
+        with:
+          script: |
+            const issue_number = Number(process.env.PR);
+            const marker = '<!-- preview-link -->';
+            const body = `${marker}\n🔍 **Preview:** ${process.env.URL}\n\nUpdates on every push to this pull request.`;
+            const { data } = await github.rest.issues.listComments({ ...context.repo, issue_number });
+            const old = data.find(c => c.body?.includes(marker));
+            if (old) await github.rest.issues.updateComment({ ...context.repo, comment_id: old.id, body });
+            else await github.rest.issues.createComment({ ...context.repo, issue_number, body });
