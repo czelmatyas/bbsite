@@ -422,7 +422,7 @@ const merch = [
         function reveal(){
           fit();
           var im=f.querySelector('.word img'),hd=document.querySelector('header.top');
-          f.style.minHeight='';if(im&&hd){im.style.height='0';var nw=f.offsetHeight,nat=im.parentNode.clientWidth*128/402,tg=innerHeight-hd.offsetHeight-nw;im.style.height=Math.max(110,Math.min(nat,tg))+'px';}
+          f.style.minHeight='';if(im&&hd){im.style.height='0';var nw=f.offsetHeight,nat=im.parentNode.clientWidth*128/402,tg=innerHeight-hd.offsetHeight-nw;im.style.height=Math.max(40,Math.min(nat,tg))+'px';}
           f.style.minHeight='';if(hd&&f.offsetHeight<innerHeight-hd.offsetHeight)f.style.minHeight=(innerHeight-hd.offsetHeight)+'px';
           var h=f.offsetHeight;
           if(h>=innerHeight*0.98){f.classList.add('static');s.style.marginBottom='0';}
