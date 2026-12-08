@@ -69,10 +69,10 @@ const merch = [
       .btn:hover{transform:translateY(-2px)}
       .btn.ghost{background:transparent;color:var(--red)}.btn.ghost:hover{background:var(--red);color:#fff}
       .btn svg{width:14px;height:12px;fill:currentColor;transition:transform .2s}.btn:hover svg{transform:translateX(3px)}
-      .rule2,.dbl{border:0;position:relative;height:12px}
-      .rule2::before,.rule2::after,.dbl::before,.dbl::after{content:"";position:absolute;left:0;right:0;height:4px;background:var(--red);border-radius:999px}
+      .rule2,.dbl{border:0;position:relative;height:9px}
+      .rule2::before,.rule2::after,.dbl::before,.dbl::after{content:"";position:absolute;left:0;right:0;height:3px;background:var(--red);border-radius:999px}
       .rule2::before,.dbl::before{top:0}.rule2::after,.dbl::after{bottom:0}
-      .vline::before{content:"";position:absolute;top:0;bottom:0;width:4px;background:var(--red);border-radius:999px}
+      .vline::before{content:"";position:absolute;top:0;bottom:0;width:3px;background:var(--red);border-radius:999px}
       /* ticker */
       .ticker{position:relative;z-index:60;display:flex;overflow:hidden;background:var(--red);color:#fff;height:28px;align-items:center;font:700 12px/1 var(--font-head);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
       .ticker .tk{display:flex;flex:none;min-width:100vw;justify-content:space-around;align-items:center;animation:tick 36s linear infinite}
@@ -83,7 +83,7 @@ const merch = [
       @media (prefers-reduced-motion:reduce){.ticker{justify-content:center}.ticker .tk{animation:none}.ticker .tk[aria-hidden]{display:none}}
       /* header */
       header.top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding:14px var(--m);position:sticky;top:0;z-index:50;background:var(--white);transition:background-color .25s ease-out}
-      header.top::after{content:"";position:absolute;left:var(--m);right:var(--m);bottom:0;height:4px;border-radius:999px;background:var(--red)}
+      header.top::after{content:"";position:absolute;left:var(--m);right:var(--m);bottom:0;height:3px;border-radius:999px;background:var(--red)}
       .sheet.is-paper header.top{background:var(--paper)}header.top .logo img{mix-blend-mode:multiply}
       section[id]{scroll-margin-top:110px}
       .dateline{font:700 clamp(11px,1.1vw,16px)/1.2 var(--font-head);letter-spacing:.02em;text-transform:uppercase;max-width:26ch}
@@ -144,7 +144,7 @@ const merch = [
       .intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0;align-items:end}
       .intro>div{padding-right:clamp(16px,2.5vw,40px)}
       .col-r{position:relative;padding-left:clamp(16px,2.5vw,40px);align-self:stretch;display:flex;align-items:center}
-      .hair{border:0;height:4px;border-radius:999px;background:var(--red);margin:clamp(24px,3.5vw,52px) 0 0}
+      .hair{border:0;height:3px;border-radius:999px;background:var(--red);margin:clamp(24px,3.5vw,52px) 0 0}
       .col-r::before{left:0}.col-l::before{right:0}
       .lead::first-letter{font:400 3.3em/.78 var(--font-display);float:left;padding:.07em .1em 0 0}
       .col-l{position:relative;padding-right:clamp(16px,2.5vw,40px);display:flex;align-items:center}
@@ -189,7 +189,7 @@ const merch = [
       .card{background:var(--white);border-radius:40px;padding:clamp(28px,4.3vw,62px)}
       .card h2{font-size:clamp(52px,9.7vw,140px);text-align:center;margin:clamp(32px,5vw,70px) 0}
       .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(28px,4vw,56px)}
-      .cols>div{padding:0 clamp(16px,2.8vw,40px)}.cols>div:first-child{padding-left:0}.cols>div:last-child{padding-right:0}.cols>div{position:relative}.cols>div+div::before{content:"";position:absolute;top:0;bottom:0;left:0;width:4px;background:var(--red);border-radius:999px}
+      .cols>div{padding:0 clamp(16px,2.8vw,40px)}.cols>div:first-child{padding-left:0}.cols>div:last-child{padding-right:0}.cols>div{position:relative}.cols>div+div::before{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--red);border-radius:999px}
       .cols h3{font:900 clamp(26px,3.2vw,46px)/.95 var(--font-label);text-transform:uppercase;margin-bottom:clamp(14px,1.6vw,24px)}
       .cols ul{list-style:none;display:grid;gap:16px}.cols li{display:grid;grid-template-columns:20px 1fr;gap:8px;font:700 clamp(15px,1.5vw,22px)/1.25 var(--font-head)}
       .cols li svg{width:16px;height:14px;fill:var(--red);margin-top:.3em}
@@ -223,11 +223,11 @@ const merch = [
         header.top{grid-template-columns:1fr auto;padding-top:10px;padding-bottom:10px}.dateline{display:none}.logo{order:-1;grid-column:1/-1;justify-self:center}nav.nav{grid-column:1/-1;justify-content:center}
         nav.nav a{padding:9px 9px;--nx:9px}
         .bear{margin-top:8px}.bear video{width:44vw}
-        .feat{grid-template-columns:1fr}.feat .vr{display:none}.feat article+article{margin-top:28px;padding-top:28px;position:relative}.feat article+article::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--red);border-radius:999px}
+        .feat{grid-template-columns:1fr}.feat .vr{display:none}.feat article+article{margin-top:28px;padding-top:28px;position:relative}.feat article+article::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--red);border-radius:999px}
         .lists{grid-template-columns:1fr}
         .intro{grid-template-columns:1fr}.rowb{grid-template-columns:1fr}.col-l,.col-r{padding:0}.col-l::before,.col-r::before{display:none}.intro>div{padding-right:0}.intro{gap:20px}
         .post::before{left:12px;margin-left:0}.bear-z{left:34px;width:clamp(110px,36vw,180px)}.sg{width:calc(100% - 17px)!important;justify-self:end!important}.sg.l .board{text-align:left;padding:clamp(18px,2vw,28px) clamp(54px,5.5vw,80px) clamp(18px,2vw,28px) clamp(22px,2.4vw,34px)}.sg.l .board .bg::before{clip-path:polygon(0 0,calc(100% - 36px) 0,100% 50%,calc(100% - 36px) 100%,0 100%)}.sg.l .board{transform-origin:0 50%}
-        .cols{grid-template-columns:1fr}.cols>div{padding:24px 0!important}.cols>div+div::before{top:0;bottom:auto;left:0;right:0;width:auto;height:4px}
+        .cols{grid-template-columns:1fr}.cols>div{padding:24px 0!important}.cols>div+div::before{top:0;bottom:auto;left:0;right:0;width:auto;height:3px}
         .mgrid{grid-template-columns:1fr}
         .fcols{grid-template-columns:1fr 1fr}.fcols>.logo-c{grid-column:1/-1}
         
