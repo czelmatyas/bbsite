@@ -90,16 +90,18 @@ const merch = [
       /* menu */
       .menu{padding:clamp(60px,9vw,120px) var(--m) clamp(60px,8vw,110px)}
       .menu h2{font-size:clamp(56px,11.6vw,168px);text-align:left;white-space:nowrap;margin-bottom:clamp(24px,4vw,60px)}
-      .scal{height:14px;background:radial-gradient(circle at 50% 0,var(--red) 7px,transparent 7.5px) 0 0/22px 14px repeat-x}
-      .scal.up{background:radial-gradient(circle at 50% 100%,var(--red) 7px,transparent 7.5px) 0 0/22px 14px repeat-x}
-      .feat{display:grid;grid-template-columns:1fr 1px 1fr;padding:clamp(24px,3vw,40px) 0}
+      .scal{width:100%;aspect-ratio:1254/24;background:url(/v2/scallop-top.png) center/100% 100% no-repeat}
+            .scal.up{background-image:url(/v2/scallop-bottom.png)}
+            .feat{display:grid;grid-template-columns:1fr 3px 1fr;padding:clamp(24px,3vw,40px) 0}
       .feat .vr{background:var(--red)}
       .feat article{text-align:center;padding:0 clamp(12px,3vw,48px)}
       .feat h3{font:400 clamp(26px,3.6vw,52px)/1 var(--font-display)}
       .price{display:flex;align-items:center;gap:16px;justify-content:center;margin:18px 0}
-      .price i{height:2px;background:var(--red);width:clamp(20px,3vw,44px)}
-      .price b{border:2px solid var(--red);padding:2px 6px;font:400 clamp(20px,2.2vw,32px)/1.1 var(--font-display);outline:2px solid var(--red);outline-offset:-6px}
-      .feat p{font:700 clamp(14px,1.3vw,18px)/1.3 var(--font-body);max-width:34ch;margin:0 auto}
+      .price i{height:2px;background:var(--red);width:clamp(30px,4.7vw,67px)}
+      .tag{display:flex;font:400 clamp(20px,2.1vw,30px)/1 var(--font-display);height:clamp(36px,3.6vw,51px)}
+      .tag .d{background:var(--red);color:#fff;width:clamp(34px,3.3vw,47px);display:grid;place-items:center;border-radius:6px 0 0 6px}
+      .tag .n{background:#fff;border:3px solid var(--red);border-left:0;width:clamp(30px,2.9vw,41px);display:grid;place-items:center;border-radius:0 6px 6px 0}
+            .feat p{font:700 clamp(14px,1.3vw,18px)/1.3 var(--font-body);max-width:34ch;margin:0 auto}
       .feat small{display:block;margin-top:12px;font:800 11px/1 var(--font-label);letter-spacing:.06em;text-transform:uppercase}
       .lists{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);margin-top:clamp(28px,4vw,56px);align-items:start}
       .lists h3{font:400 clamp(28px,3.6vw,52px)/1 var(--font-display);margin-bottom:8px}
@@ -204,12 +206,6 @@ const merch = [
                 <p class="hours">HOURS: <span class="nb">8am-4pm M-F,</span> <span class="nb">9am-4pm S-S</span></p>
               </div></div>
             </div>
-            <div class="bear">
-              <video autoplay muted loop playsinline poster="/bearhomepage-poster.jpg" aria-label="A bear in a cowboy hat">
-                <source src="/bearhomepage.webm" type="video/webm" />
-                <source src="/bearhomepage.mp4" type="video/mp4" />
-              </video>
-            </div>
           </section>
 
           <section class="menu" id="menu" aria-labelledby="menu-h">
@@ -221,7 +217,7 @@ const merch = [
                   {i === 1 && <div class="vr"></div>}
                   <article>
                     <h3>{b.name[0]}<br />{b.name[1]}</h3>
-                    <div class="price" aria-label={`$${b.price}`}><i></i><b>${b.price}</b><i></i></div>
+                    <div class="price" aria-label={`$${b.price}`}><i></i><span class="tag" aria-hidden="true"><span class="d">$</span><span class="n">{b.price}</span></span><i></i></div>
                     <p>{b.copy}</p>
                     <small>{b.kcal}</small>
                   </article>
