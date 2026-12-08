@@ -9,6 +9,20 @@ const INSTA_URL = "https://www.instagram.com/burritobearnyc";
 const TIKTOK_URL = "https://www.tiktok.com/@burritobearnyc";
 const MAIL_URL = "mailto:hello@burritobear.com";
 
+// TODO(content): the two blocks below are placeholders. Fill them in (or replace the
+// "TBD" strings) once the real catering offer and merch products are confirmed.
+const TBD = "TBD";
+const CATERING_URL = MAIL_URL + "?subject=Catering"; // assumption: inquiries go to the existing contact email
+const catering = [
+  { n: "01", h: "The offer", t: TBD },
+  { n: "02", h: "Minimum order", t: TBD },
+  { n: "03", h: "How to order", t: TBD },
+];
+const merch = [
+  { name: TBD, price: TBD, img: "/story/bear-reading.png", url: "" },
+  { name: TBD, price: TBD, img: "/story/bears-forest.png", url: "" },
+  { name: TBD, price: TBD, img: "/story/colorado.png", url: "" },
+];
 const tagline = ["all day breakfast burritos", "COLORADO green chile", "coffee", "SODA"];
 const drinks = ["Drip Coffee", "Unsweetened Iced Tea", "Limeade", "Jarritos"];
 const burritos = [
@@ -321,23 +335,29 @@ const results = ["Black Bear", "Grizzly", "Polar Bear", "You are not a bear"];
       }
       @media (max-width: 640px) { .flow { grid-template-columns: minmax(0, 1fr); } }
 
-      /* ---------- classifieds ---------- */
-      .classifieds__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--gap) * 1.2); padding-bottom: calc(var(--gap) * 2); }
-      .ad { display: grid; gap: .8rem; align-content: start; }
-      .ad h3 { font-size: clamp(2.4rem, 5vw, 4.5rem); line-height: .86; text-transform: uppercase; letter-spacing: -.02em; }
-      .ad address { font-style: normal; font-size: clamp(1.5rem, 2.6vw, 2.3rem); line-height: 1.05; text-transform: uppercase; }
-      .ad dl { display: grid; grid-template-columns: auto 1fr; gap: 0 1rem; font-size: clamp(1.2rem, 2vw, 1.7rem); }
-      .ad dt, .ad dd { padding: .5rem 0; border-top: var(--rule-thin) solid var(--brand-red); }
-      .ad dd { text-align: right; }
-      .ad .stamp { justify-self: start; border: var(--rule) solid var(--brand-red); border-radius: var(--r-md); padding: .35rem .7rem; text-transform: uppercase; transform: rotate(-3deg); letter-spacing: .08em; font-size: .9rem; }
-      @media (min-width: 900px) { .classifieds__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      /* ---------- catering ---------- */
+      .catering__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--gap) * 1.2); padding-bottom: var(--gap); }
+      .cat { display: grid; gap: .7rem; align-content: start; border-top: var(--rule-thin) solid var(--brand-red); padding-top: .8rem; }
+      .cat__n { display: flex; justify-content: space-between; align-items: center; font-size: 1rem; letter-spacing: .08em; }
+      .cat__n .arr { font-size: 2.2rem; }
+      .cat h3 { font-size: clamp(2.2rem, 4.2vw, 3.8rem); line-height: .88; text-transform: uppercase; letter-spacing: -.02em; }
+      .cat p:not(.cat__n) { font-size: clamp(1.1rem, 1.6vw, 1.4rem); line-height: 1.2; max-width: 28ch; }
+      .catering__cta { padding: var(--gap) 0 calc(var(--gap) * 2); }
+      .tbd { display: inline-block; justify-self: start; border: var(--rule-thin) dashed var(--brand-red); border-radius: var(--r-sm); padding: .1em .5em; text-transform: uppercase; letter-spacing: .08em; font-size: .9em; opacity: .85; }
+      @media (min-width: 900px) { .catering__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-      /* ---------- call to action ---------- */
-      .cta { padding-top: calc(var(--gap) * 1.4); padding-bottom: calc(var(--gap) * 2.4); }
-      .cta__link { display: block; text-decoration: none; }
-      .cta__link .fit-wrap { margin: 0; }
-      .cta__link:hover .fit { color: transparent; -webkit-text-stroke: 2px var(--brand-red); }
-      .cta__meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1.5rem; padding-top: .8rem; border-top: var(--rule) solid var(--brand-red); margin-top: .6rem; }
+      /* ---------- merch ---------- */
+      .merch__list { padding-bottom: calc(var(--gap) * 2.4); }
+      .prod { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem 1.4rem; align-items: center; border-top: var(--rule-thin) solid var(--brand-red); padding: var(--gap) 0; }
+      .prod:last-child { border-bottom: var(--rule-thin) solid var(--brand-red); }
+      .prod__img { position: relative; background: var(--paper); border-radius: var(--r-lg); aspect-ratio: 4 / 3; overflow: hidden; display: grid; place-items: center; max-width: 360px; }
+      .prod__img img { width: 62%; height: auto; mix-blend-mode: multiply; }
+      .prod__tag { position: absolute; left: .7rem; bottom: .6rem; }
+      .prod h3 { font-size: clamp(2rem, 4vw, 3.6rem); line-height: .9; text-transform: uppercase; letter-spacing: -.02em; }
+      .prod__price { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1; }
+      .contact-btn--off { cursor: not-allowed; background: transparent; color: var(--brand-red); border-style: dashed; }
+      .contact-btn--off:hover { transform: none; box-shadow: none; background: transparent; color: var(--brand-red); }
+      @media (min-width: 900px) { .prod { grid-template-columns: 220px minmax(0, 1fr) auto auto; gap: 1.4rem 2rem; } .prod__img { max-width: none; } }
 
       /* ---------- footer: red card revealed under the white sheet ---------- */
       .colophon { background: var(--brand-red); color: var(--white); padding: calc(var(--gap) * 1.6) var(--page) var(--gap); display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--gap) * 1.4); align-content: space-between; min-height: min(78vh, 760px); }
@@ -396,9 +416,10 @@ const results = ["Black Bear", "Grizzly", "Polar Bear", "You are not a bear"];
           </a>
           <nav class="nav" aria-label="Sections">
             <a class="chip" href="#menu">Menu</a>
-            <a class="chip" href="#story">Story</a>
-            <a class="chip" href="#find-us">Find Us</a>
-            <a class="chip chip--solid" href="#order">Order</a>
+            <a class="chip" href="#about">About</a>
+            <a class="chip" href="#catering">Catering</a>
+            <a class="chip" href="#merch">Merch</a>
+            <a class="chip chip--solid" href={ORDER_URL} target="_blank" rel="noopener noreferrer">Order</a>
           </nav>
         </div>
         <p class="dateline label"><span>New York, NY</span><strong id="dateline" style="font-weight:400">380 BROOME ST</strong></p>
@@ -471,8 +492,8 @@ const results = ["Black Bear", "Grizzly", "Polar Bear", "You are not a bear"];
 
         <div class="scallop scallop--flip" aria-hidden="true"></div>
 
-        <section class="story section col" id="story" aria-labelledby="story-title" style="padding-top:calc(var(--gap)*1.4)">
-          <div class="kicker label"><span>Page 3</span><span>Burrito Bear Magazine</span></div>
+        <section class="story section col" id="about" aria-labelledby="story-title" style="padding-top:calc(var(--gap)*1.4)">
+          <div class="kicker label"><span>Page 3 &mdash; About</span><span>Burrito Bear Magazine</span></div>
 
           <div class="story__top" style="padding-top:var(--gap)">
             <div class="cover">
@@ -554,33 +575,40 @@ const results = ["Black Bear", "Grizzly", "Polar Bear", "You are not a bear"];
 
         <div class="scallop" aria-hidden="true" style="margin-top:calc(var(--gap)*1.6)"></div>
 
-        <section class="classifieds section col" id="find-us" aria-labelledby="class-title" style="padding-top:calc(var(--gap)*1.4)">
-          <div class="kicker label"><span>Classifieds</span><span id="class-title">Location &amp; Hours</span></div>
-          <div class="classifieds__grid" style="padding-top:var(--gap)">
-            <div class="ad rise">
-              <p class="label">Find us</p>
-              <h3>OPEN NOW</h3>
-              <span class="stamp">Take-out</span>
-            </div>
-            <div class="ad rise">
-              <p class="label">Address</p>
-              <address>380 BROOME ST<br />New York, NY</address>
-            </div>
-            <div class="ad rise">
-              <p class="label">Hours</p>
-              <dl>
-                <dt>M-F</dt><dd>8am-4pm</dd>
-                <dt>S-S</dt><dd>9am-4pm</dd>
-              </dl>
-            </div>
+        <section class="catering section col" id="catering" aria-labelledby="catering-title" style="padding-top:calc(var(--gap)*1.4)">
+          <div class="kicker label"><span>Page 4</span><span>Catering</span></div>
+          <h2 class="section__title"><span class="fit-wrap"><span class="fit" id="catering-title" data-fit>CATERING</span></span></h2>
+          <div class="catering__grid">
+            {catering.map((c) => (
+              <div class="cat rise">
+                <p class="cat__n"><span>{c.n}</span><svg class="arr" aria-hidden="true"><use href="#arr" /></svg></p>
+                <h3>{c.h}</h3>
+                <p class={c.t === TBD ? "tbd" : ""}>{c.t}</p>
+              </div>
+            ))}
+          </div>
+          <div class="catering__cta">
+            <a class="contact-btn" href={CATERING_URL}>Order Catering <svg class="arr" aria-hidden="true"><use href="#arr" /></svg></a>
           </div>
         </section>
 
-        <section class="cta col" id="order" aria-label="Order">
-          <a class="cta__link" href={ORDER_URL} target="_blank" rel="noopener noreferrer">
-            <span class="fit-wrap"><span class="fit" data-fit>ORDER PICKUP <svg class="arr" aria-hidden="true"><use href="#arr" /></svg></span></span>
-          </a>
-          <div class="cta__meta label"><span>380 BROOME ST</span><span>HOURS: <span class="nb">8am-4pm M-F,</span> <span class="nb">9am-4pm S-S</span></span></div>
+        <div class="scallop scallop--flip" aria-hidden="true"></div>
+
+        <section class="merch section col" id="merch" aria-labelledby="merch-title" style="padding-top:calc(var(--gap)*1.4)">
+          <div class="kicker label"><span>Page 5</span><span>Merch</span></div>
+          <h2 class="section__title"><span class="fit-wrap"><span class="fit" id="merch-title" data-fit>MERCH</span></span></h2>
+          <ul class="merch__list">
+            {merch.map((m) => (
+              <li class="prod rise">
+                <div class="prod__img"><img src={m.img} alt="" loading="lazy" /><span class="label prod__tag">Photo TBD</span></div>
+                <h3 class={m.name === TBD ? "tbd" : ""}>{m.name}</h3>
+                <p class={m.price === TBD ? "prod__price tbd" : "prod__price"}>{m.price}</p>
+                {m.url
+                  ? <a class="contact-btn" href={m.url} target="_blank" rel="noopener noreferrer">Buy <svg class="arr" aria-hidden="true"><use href="#arr" /></svg></a>
+                  : <span class="contact-btn contact-btn--off" role="link" aria-disabled="true">Buy <svg class="arr" aria-hidden="true"><use href="#arr" /></svg></span>}
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
     </div>
