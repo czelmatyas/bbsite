@@ -204,13 +204,14 @@ const merch = [
       .mgrid p{font:700 clamp(13px,1.2vw,15px)/1.4 var(--font-body);margin:10px 0 20px}
       /* footer */
       footer.colophon{position:fixed;left:0;right:0;bottom:0;z-index:1;background:var(--red);color:#fff;padding:clamp(40px,7vw,110px) var(--m) 28px}
+      footer.colophon{transition:background-color .25s ease-out,color .25s ease-out}footer.colophon.is-paper{background:var(--paper);color:var(--red)}footer.colophon.is-paper .fcols img{content:url(/bb-logo-s.svg);mix-blend-mode:multiply}.sheet.is-paper{box-shadow:0 4px 0 var(--red)}
       footer.static{position:relative}
       .word{font:900 20vw/.78 var(--font-label);letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;text-align:center}
       .word span{display:block;line-height:.86}
       .fcols{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,1.5fr) minmax(0,1.5fr);gap:20px;margin-top:clamp(32px,4.5vw,64px);align-items:start}
       .fcols img{width:clamp(70px,8.6vw,124px)}
       .fcols .col{font:700 clamp(16px,1.7vw,24px)/1.4 var(--font-head)}
-      .fcols a{text-decoration:none;border-bottom:2px solid transparent}.fcols a:hover{border-color:#fff}
+      .fcols a{text-decoration:none;border-bottom:2px solid transparent}.fcols a:hover{border-color:currentColor}
       .fcols .col h4{display:none}
       .micro{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:clamp(32px,5vw,70px);font:800 11px/1.2 var(--font-label);letter-spacing:.08em;text-transform:uppercase}
       .js .rise{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.js .rise.in{opacity:1;transform:none}
@@ -397,7 +398,7 @@ const merch = [
         /* menu sheet slides up, revealing "Why bears" that stays put underneath */
         var mw=document.querySelector('.menu-wrap'),ab=document.getElementById('about'),tick=false;
         var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-        function under(){tick=false;if(!ab)return;s.classList.toggle('is-paper',ab.getBoundingClientRect().top<innerHeight*0.85);}
+        function under(){tick=false;if(!ab)return;var on=ab.getBoundingClientRect().top<innerHeight*0.85;s.classList.toggle('is-paper',on);var ft=document.getElementById('footer');if(ft)ft.classList.toggle('is-paper',on);}
         addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(under);}},{passive:true});
         addEventListener("resize",under);under();
         function reveal(){
