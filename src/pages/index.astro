@@ -67,21 +67,25 @@ const results = ["Black Bear", "Grizzly", "Polar Bear", "You are not a bear"];
       }
 
       :root {
-        /* Brand: red ink on white stock. Black appears only as the "night ink" in ticker / CTA / footer. */
+        /* Brand: red ink on white stock. */
         --brand-red: #ed1c24;
         --white: #ffffff;
         --paper: #f2f2f2;
-        --black: #000000;
+        /* Corner radii taken from the Bear Burrito Figma design system */
+        --r-xs: 2px;     /* price stamp */
+        --r-sm: 4px;     /* inner keylines */
+        --r-md: 7.5px;   /* UI chips / buttons, drinks frame */
+        --r-lg: 14px;    /* image + content cards */
+        --r-xl: 28px;    /* the white sheet that lifts off the footer (2 x --r-lg) */
         --rule: 3px;
         --rule-thin: 1.5px;
-        --gap: clamp(14px, 2vw, 28px);
-        --page: clamp(10px, 1.6vw, 22px);
+        --gap: clamp(16px, 2.4vw, 36px);
+        --page: clamp(14px, 2.4vw, 40px);
         --font: "BurritoBear Rounded", "Arial Rounded MT Bold", Arial, sans-serif;
       }
 
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-      html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+      html { scroll-behavior: smooth; scroll-padding-top: 24px; background: var(--brand-red); }
 
       body {
         background: var(--white);
@@ -102,331 +106,254 @@ const results = ["Black Bear", "Grizzly", "Polar Bear", "You are not a bear"];
       h1, h2, h3 { font-weight: 400; }
       .nb { white-space: nowrap; }
       a { color: inherit; }
-      ul { list-style: none; }
+      ul, ol { list-style: none; }
       img, video, svg { display: block; max-width: 100%; }
 
-      :focus-visible { outline: 4px solid var(--black); outline-offset: 3px; }
+      :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: var(--r-sm); }
       ::selection { background: var(--brand-red); color: var(--white); }
 
-      .sr-only {
-        position: absolute; width: 1px; height: 1px; overflow: hidden;
-        clip: rect(0 0 0 0); white-space: nowrap;
-      }
-      .skip {
-        position: absolute; left: var(--page); top: -100px; z-index: 100;
-        background: var(--black); color: var(--white); padding: .75rem 1rem;
-        text-transform: uppercase; text-decoration: none;
-      }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .skip { position: absolute; left: var(--page); top: -100px; z-index: 100; background: var(--brand-red); color: var(--white); padding: .75rem 1rem; text-transform: uppercase; text-decoration: none; border-radius: var(--r-md); }
       .skip:focus { top: var(--page); }
 
-      /* ---------- shared print furniture ---------- */
-      .label {
-        font-size: .75rem; text-transform: uppercase; letter-spacing: .09em; line-height: 1.25;
-      }
-      .rule-double { border-top: var(--rule) solid currentColor; border-bottom: var(--rule-thin) solid currentColor; height: 8px; }
-      .sheet {
-        margin: 0 var(--page);
-        border-left: var(--rule) solid var(--brand-red);
-        border-right: var(--rule) solid var(--brand-red);
-      }
-      .section-head {
+      /* ---------- print furniture ---------- */
+      .label { font-size: .75rem; text-transform: uppercase; letter-spacing: .09em; line-height: 1.25; }
+      .kicker {
         display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
-        padding: .55rem var(--gap);
-        border-top: var(--rule) solid var(--brand-red);
-        border-bottom: var(--rule-thin) solid var(--brand-red);
+        padding: .6rem 0; border-top: var(--rule-thin) solid var(--brand-red);
       }
+      .col { padding-left: var(--page); padding-right: var(--page); }
+      .arr { width: 1em; height: 1em; fill: currentColor; flex: none; display: inline-block; vertical-align: -.12em; }
+      .scallop {
+        height: 18px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='18' viewBox='0 0 22 18'%3E%3Cpath d='M0 18V11a11 11 0 0 1 22 0v7z' fill='%23ed1c24'/%3E%3C/svg%3E") repeat-x left bottom / 22px 18px;
+      }
+      .scallop--flip { transform: scaleY(-1); }
 
       /* ---------- ticker ---------- */
-      .ticker {
-        background: var(--brand-red); color: var(--white);
-        overflow: hidden; white-space: nowrap;
-        border-bottom: var(--rule) solid var(--black);
-        font-size: .8125rem; text-transform: uppercase; letter-spacing: .06em;
-      }
-      .ticker__track { display: inline-flex; animation: ticker 38s linear infinite; padding: .5rem 0; }
+      .ticker { background: var(--brand-red); color: var(--white); overflow: hidden; white-space: nowrap; font-size: .8125rem; text-transform: uppercase; letter-spacing: .06em; position: relative; z-index: 2; }
+      .ticker__track { display: inline-flex; animation: ticker 40s linear infinite; padding: .55rem 0; }
       .ticker__track span { padding-right: 2.2rem; }
       .ticker:hover .ticker__track { animation-play-state: paused; }
       @keyframes ticker { to { transform: translateX(-50%); } }
 
+      /* ---------- the sheet (white page that lifts off the red footer) ---------- */
+      .paper { position: relative; z-index: 1; background: var(--white); }
+      .reveal-footer .paper { margin-bottom: var(--footer-h, 0px); border-radius: 0 0 var(--r-xl) var(--r-xl); box-shadow: 0 var(--r-lg) 0 0 var(--white); }
+
       /* ---------- masthead ---------- */
-      .masthead { padding-top: var(--page); }
-      .masthead__bar {
-        display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--gap);
-        padding: 0 var(--gap) .9rem;
-        margin: 0 var(--page);
-        border-left: var(--rule) solid var(--brand-red);
-        border-right: var(--rule) solid var(--brand-red);
-        padding-top: .9rem;
+      .masthead__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--gap); padding-top: 1.1rem; padding-bottom: 1.1rem; flex-wrap: wrap; }
+      .brand-logo { width: clamp(64px, 7vw, 96px); height: auto; }
+      .brand-logo-link { display: block; }
+      .nav { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+      .chip {
+        display: inline-flex; align-items: center; gap: .4em; text-decoration: none; text-transform: uppercase;
+        font-size: .875rem; letter-spacing: .04em; line-height: 1.4; padding: .45rem .8rem;
+        border: 1.5px solid var(--brand-red); border-radius: var(--r-md); color: var(--brand-red); background: transparent;
+        transition: background .1s steps(2), color .1s steps(2), transform .1s steps(2);
       }
-      .masthead__dateline { display: grid; gap: .2rem; }
-      .masthead__dateline strong { font-weight: 400; font-size: 1.05rem; }
-      .brand-logo { width: clamp(88px, 11vw, 140px); height: auto; }
-      .brand-logo-link { display: block; justify-self: center; }
-      .nav { justify-self: end; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .25rem 1.25rem; }
-      .nav a { text-decoration: none; position: relative; }
-      .nav a::after {
-        content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: var(--rule-thin);
-        background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .18s steps(4);
-      }
-      .nav a:hover::after, .nav a:focus-visible::after { transform: scaleX(1); }
+      .chip:hover, .chip:focus-visible { background: var(--brand-red); color: var(--white); }
+      .chip--solid { background: var(--brand-red); color: var(--white); }
+      .chip--solid:hover, .chip--solid:focus-visible { background: var(--white); color: var(--brand-red); }
+      .dateline { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-top: var(--rule-thin) solid var(--brand-red); }
 
-      /* ---------- front page ---------- */
-      .front { border-bottom: var(--rule) solid var(--brand-red); }
-      .opening-announcement {
-        font-size: inherit; font-weight: inherit; line-height: 1;
-        padding: 0 var(--gap);
-      }
+      /* ---------- hero ---------- */
+      .opening-announcement { font-size: inherit; line-height: 1; }
       .fit-wrap { display: block; overflow: hidden; }
-      .fit {
-        display: inline-block; white-space: nowrap; text-transform: uppercase;
-        font-size: 18vw; line-height: .86; letter-spacing: -.02em;
-        padding-top: .08em;
-        transform-origin: left center;
-        transition: color .12s steps(2);
-      }
-      .fit:hover, .fit:focus-visible {
-        color: transparent; -webkit-text-stroke: 2px var(--brand-red);
-      }
+      .fit { display: inline-block; white-space: nowrap; text-transform: uppercase; font-size: 18vw; line-height: .86; letter-spacing: -.03em; padding-top: .08em; transform-origin: left center; transition: color .12s steps(2); }
+      .fit:hover { color: transparent; -webkit-text-stroke: 2px var(--brand-red); }
+      .hero .fit-wrap { margin: 0; }
 
-      .opening-details {
-        display: grid; grid-template-columns: 1fr; gap: .15rem;
-        margin: .4rem calc(var(--gap) * -1) 0;
-        padding: .75rem var(--gap);
-        border-top: var(--rule) solid var(--brand-red);
-        font-size: clamp(1.4rem, 3.4vw, 2.6rem); line-height: 1.12;
-      }
-      @media (min-width: 760px) {
-        .opening-details { grid-template-columns: auto 1fr; column-gap: 2.5rem; align-items: baseline; }
-        .opening-details .opening-details__hours { text-align: right; }
-      }
+      .opening-details { display: flex; align-items: center; gap: .6em 1rem; flex-wrap: wrap; margin-top: .6rem; padding: .6rem 0 0; border-top: var(--rule) solid var(--brand-red); font-size: clamp(1.4rem, 3.4vw, 2.7rem); line-height: 1.1; }
+      .opening-details .arr { font-size: 1.1em; }
 
-      .front__grid {
-        display: grid; grid-template-columns: 1fr;
-        border-top: var(--rule-thin) solid var(--brand-red);
-      }
-      .front__cell { padding: var(--gap); }
-      .front__cell + .front__cell { border-top: var(--rule-thin) solid var(--brand-red); }
-      @media (min-width: 900px) {
-        .front__grid { grid-template-columns: 5fr 4fr 3fr; }
-        .front__cell + .front__cell { border-top: 0; border-left: var(--rule-thin) solid var(--brand-red); }
-      }
+      .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--gap) * 1.4); padding-top: calc(var(--gap) * 1.4); padding-bottom: calc(var(--gap) * 1.6); }
+      .tagline { display: grid; align-content: start; }
+      .tagline li { font-size: clamp(1.9rem, 4.4vw, 4rem); line-height: .98; text-transform: uppercase; letter-spacing: -.015em; padding: .22em 0; display: flex; align-items: center; gap: .4em; transition: transform .12s steps(3); }
+      .tagline li .arr { font-size: .7em; transition: transform .12s steps(3); }
+      .tagline li:hover { transform: translateX(10px); }
+      .tagline li:hover .arr { transform: translateX(6px) rotate(-20deg); }
+      .hero__order { margin-top: calc(var(--gap) * .8); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; }
+      .hero__order .label { max-width: 16ch; }
 
-      figure.bear { display: grid; gap: .6rem; }
-      .bear__frame {
-        position: relative; background: var(--white);
-        border: var(--rule) solid var(--brand-red);
-        aspect-ratio: 16 / 9; overflow: hidden;
-      }
-      .bear__frame video, .bear__frame img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
-      .bear__frame video { position: absolute; inset: 0; }
+      figure.bear { display: grid; gap: .7rem; justify-self: start; width: min(100%, 560px); }
+      .bear__frame { position: relative; background: var(--paper); border-radius: var(--r-lg); aspect-ratio: 16 / 9; overflow: hidden; transform: rotate(1.6deg); }
+      .bear__frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
       figure.bear figcaption { display: flex; justify-content: space-between; gap: 1rem; }
 
-      .tagline { display: grid; gap: .6rem; align-content: start; }
-      .tagline ul { border-top: var(--rule) solid var(--brand-red); }
-      .tagline li {
-        font-size: clamp(1.6rem, 2.9vw, 2.5rem); line-height: 1; text-transform: uppercase;
-        padding: .55rem 0 .5rem; border-bottom: var(--rule-thin) solid var(--brand-red);
-        display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-        transition: background .1s steps(2), color .1s steps(2), padding .1s steps(2);
+      @media (min-width: 900px) {
+        .hero__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
+        figure.bear { margin-top: 1.2rem; justify-self: end; }
       }
-      .tagline li:hover { background: var(--brand-red); color: var(--white); padding-left: .6rem; padding-right: .6rem; }
-      .tagline li i { font-style: normal; font-size: .75rem; letter-spacing: .08em; opacity: .9; }
-
-      .order-block { display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; }
-      .order-block p.big { font-size: clamp(1.5rem, 2.4vw, 2.1rem); line-height: 1.05; text-transform: uppercase; }
 
       /* ---------- buttons ---------- */
       .contact-btn {
-        display: inline-block; font-family: inherit; font-size: .875rem; text-transform: uppercase; letter-spacing: .06em;
+        display: inline-flex; align-items: center; justify-content: center; gap: .6em; font-family: inherit; font-size: clamp(1rem, 1.6vw, 1.35rem); text-transform: uppercase; letter-spacing: .05em;
         color: var(--white); background: var(--brand-red); text-decoration: none; text-align: center;
-        padding: 1rem 2rem; border: var(--rule) solid var(--brand-red); border-radius: 0; cursor: pointer;
-        box-shadow: 0 0 0 0 var(--black);
+        padding: 1.05rem 1.7rem; border: var(--rule) solid var(--brand-red); border-radius: var(--r-md); cursor: pointer;
+        box-shadow: 0 0 0 0 var(--brand-red);
         transition: transform .1s steps(2), box-shadow .1s steps(2), background .1s steps(2), color .1s steps(2);
       }
-      .contact-btn:hover, .contact-btn:focus-visible {
-        background: var(--white); color: var(--brand-red);
-        transform: translate(-5px, -5px); box-shadow: 5px 5px 0 0 var(--brand-red);
-      }
-      .contact-btn:active { transform: translate(0, 0); box-shadow: 0 0 0 0 var(--black); background: var(--black); color: var(--white); border-color: var(--black); }
-      .order-btn { font-size: clamp(1.1rem, 1.7vw, 1.5rem); padding: 1.3rem 1.5rem; display: block; }
-      .order-btn .arrow { display: inline-block; transition: transform .12s steps(3); }
-      .order-btn:hover .arrow { transform: translateX(8px); }
+      .contact-btn:hover, .contact-btn:focus-visible { background: var(--white); color: var(--brand-red); transform: translate(-5px, -5px); box-shadow: 5px 5px 0 0 var(--brand-red); }
+      .contact-btn:active { transform: none; box-shadow: none; background: var(--brand-red); color: var(--white); }
+      .contact-btn .arr { transition: transform .12s steps(3); }
+      .contact-btn:hover .arr { transform: translateX(6px); }
+      .contact-btn--onred { background: var(--white); color: var(--brand-red); border-color: var(--white); box-shadow: 0 0 0 0 var(--white); }
+      .contact-btn--onred:hover, .contact-btn--onred:focus-visible { background: var(--brand-red); color: var(--white); box-shadow: 5px 5px 0 0 var(--white); }
+      .contact-btn--onred:active { background: var(--white); color: var(--brand-red); }
+
+      /* ---------- section frame ---------- */
+      .section { padding-top: calc(var(--gap) * 2); }
+      .section__title { font-size: clamp(3.4rem, 14vw, 13rem); line-height: .82; text-transform: uppercase; letter-spacing: -.03em; display: block; padding: 1.2rem 0 1.6rem; }
+      .section__title .fit-wrap { margin: 0; }
 
       /* ---------- menu ---------- */
-      .menu { border-bottom: var(--rule) solid var(--brand-red); }
-      .menu__title {
-        font-size: clamp(3.4rem, 14vw, 13rem); line-height: .82; text-transform: uppercase; letter-spacing: -.02em;
-        padding: 1.4rem var(--gap) .6rem; display: block;
-      }
-      .menu__cols { display: grid; grid-template-columns: 1fr; border-top: var(--rule) solid var(--brand-red); }
-      .item { padding: var(--gap); display: grid; gap: 1rem; justify-items: start; align-content: start; min-width: 0; container-type: inline-size; }
-      .item + .item { border-top: var(--rule-thin) solid var(--brand-red); }
-      .item__name {
-        font-size: clamp(2.4rem, 13.5cqw, 7.5rem); line-height: .8; text-transform: uppercase; letter-spacing: -.02em;
-        transition: transform .14s steps(3);
-      }
+      .menu__cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--gap) * 1.6) var(--gap); padding-bottom: calc(var(--gap) * 2); }
+      .item { display: grid; gap: 1rem; justify-items: start; align-content: start; min-width: 0; container-type: inline-size; }
+      .item__name { font-size: clamp(2.4rem, 14cqw, 8rem); line-height: .8; text-transform: uppercase; letter-spacing: -.025em; transition: transform .14s steps(3); }
       .item__name span { display: block; }
       .item:hover .item__name { transform: translateX(10px) skewX(-3deg); }
       .item__row { display: flex; align-items: center; gap: .75rem; width: 100%; }
-      .item__row::before, .item__row::after { content: ""; flex: 1; height: var(--rule); background: var(--brand-red); }
-      .item__row::before { max-width: 5rem; }
+      .item__row::before, .item__row::after { content: ""; flex: 1; height: var(--rule); background: var(--brand-red); border-radius: 2px; }
+      .item__row::before { max-width: 4rem; }
       .price { display: inline-flex; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1; }
       .price b, .price i { font-weight: 400; font-style: normal; padding: .35rem .5rem .3rem; }
-      .price b { background: var(--brand-red); color: var(--white); border: var(--rule) solid var(--brand-red); }
-      .price i { border: var(--rule) solid var(--brand-red); border-left: 0; }
+      .price b { background: var(--brand-red); color: var(--white); border: var(--rule) solid var(--brand-red); border-radius: var(--r-xs) 0 0 var(--r-xs); }
+      .price i { border: var(--rule) solid var(--brand-red); border-left: 0; border-radius: 0 var(--r-xs) var(--r-xs) 0; }
       .item__copy { font-size: clamp(1rem, 1.5vw, 1.2rem); max-width: 26ch; line-height: 1.15; }
-      .item__kcal { font-size: .8125rem; text-transform: uppercase; letter-spacing: .08em; border: var(--rule-thin) solid var(--brand-red); padding: .2rem .45rem; }
+      .item__kcal { font-size: .8125rem; text-transform: uppercase; letter-spacing: .08em; }
 
-      .side { min-width: 0; padding: var(--gap); display: grid; gap: var(--gap); align-content: start; }
-      .side h3 { font-weight: 400; font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: .9; text-transform: uppercase; letter-spacing: -.01em; }
+      .side { display: grid; gap: var(--gap); align-content: start; min-width: 0; }
+      .side h3 { font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: .9; text-transform: uppercase; letter-spacing: -.01em; }
       .side__pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
       .side__pair > div + div { border-left: var(--rule) solid var(--brand-red); padding-left: var(--gap); }
       .side__pair p { font-size: 1rem; line-height: 1.25; }
       .side__pair p.p { margin-top: .2rem; }
-
-      .drinks { border: var(--rule) solid var(--brand-red); outline: var(--rule-thin) solid var(--brand-red); outline-offset: 5px; padding: 1rem 1.1rem 1.1rem; margin: 6px; }
+      .drinks { border: var(--rule) solid var(--brand-red); border-radius: var(--r-md); outline: var(--rule-thin) solid var(--brand-red); outline-offset: 5px; padding: 1rem 1.1rem 1.1rem; margin: 6px; }
       .drinks h3 { text-align: center; font-size: clamp(2.4rem, 4.6vw, 4rem); margin-bottom: .7rem; }
-      .drinks li { display: flex; align-items: baseline; gap: .7rem; padding: .12rem 0; font-size: 1rem; }
+      .drinks li { display: flex; align-items: baseline; gap: .7rem; padding: .14rem .3rem; font-size: 1rem; border-radius: var(--r-sm); }
       .drinks li::after { content: attr(data-price); order: 3; }
       .drinks li span { order: 1; }
       .drinks li hr { order: 2; flex: 1; border: 0; border-top: var(--rule-thin) solid var(--brand-red); transform: translateY(-.25em); }
       .drinks li:hover { background: var(--brand-red); color: var(--white); }
       .drinks li:hover hr { border-color: var(--white); }
-
       @media (min-width: 900px) {
         .menu__cols { grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 3.6fr); }
-        .item + .item { border-top: 0; border-left: var(--rule-thin) solid var(--brand-red); }
-        .side { border-left: var(--rule) solid var(--brand-red); }
       }
 
-
       /* ---------- story / magazine ---------- */
-      .story { border-bottom: var(--rule) solid var(--brand-red); }
-      .story__top, .story__mid { display: grid; grid-template-columns: minmax(0, 1fr); }
-      .story__top > *, .story__mid > * { padding: var(--gap); min-width: 0; }
-      .story__top > * + *, .story__mid > * + * { border-top: var(--rule-thin) solid var(--brand-red); }
-      .story__h { font-weight: 400; font-size: clamp(2rem, 3.4vw, 3rem); line-height: .9; text-transform: uppercase; letter-spacing: -.01em; margin: .6rem 0 1rem; }
-      .story__h--xl { font-size: clamp(2.2rem, 4.4vw, 4rem); }
+      .story__top, .story__mid { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--gap) * 1.6) calc(var(--gap) * 1.4); }
+      .story__top > *, .story__mid > * { min-width: 0; }
+      .story__mid { padding-top: calc(var(--gap) * 2); }
+      .story__h { font-size: clamp(2rem, 3.4vw, 3rem); line-height: .9; text-transform: uppercase; letter-spacing: -.01em; margin: .6rem 0 1rem; }
+      .story__h--xl { font-size: clamp(2.4rem, 5vw, 4.6rem); }
       .sticker {
-        display: inline-block; background: var(--brand-red); color: var(--white); text-transform: uppercase;
-        padding: .55rem .8rem; line-height: .95; font-size: 1.1rem; letter-spacing: .02em; transform: rotate(-9deg);
+        display: inline-flex; align-items: center; justify-content: center; text-align: center; background: var(--brand-red); color: var(--white); text-transform: uppercase;
+        padding: 1.05rem 1.35rem; line-height: .95; font-size: 1.1rem; letter-spacing: .02em; border-radius: 50%; transform: rotate(-9deg);
         transition: transform .14s steps(3);
       }
       .sticker--tilt { background: transparent; color: var(--brand-red); border: var(--rule-thin) dashed var(--brand-red); font-size: .85rem; transform: rotate(-12deg); }
-      .feature__art:hover .sticker { transform: rotate(-3deg) scale(1.08); }
 
-      .cover { display: grid; gap: .6rem; justify-items: center; text-align: center; align-content: start; }
+      .cover { display: grid; gap: .6rem; justify-items: start; align-content: start; }
       .cover__issue { font-size: clamp(1.2rem, 2vw, 1.7rem); text-transform: uppercase; letter-spacing: .02em; }
-      .cover__bear { width: min(62%, 320px); height: auto; margin: .4rem 0 .8rem; }
-      .cover__title { width: 100%; display: grid; gap: .1em; font-weight: 400; line-height: 1; }
-      .cover__title .fit-wrap { text-align: center; }
-      .cover__title .fit { line-height: .9; transform-origin: center; }
+      .cover__bear { width: min(62%, 340px); height: auto; margin: .4rem 0 .8rem; }
+      .cover__title { width: 100%; display: grid; gap: .1em; line-height: 1; }
+      .cover__title .fit { line-height: .9; }
 
-      .feature { display: grid; gap: .9rem; align-content: start; }
-      .feature__art { position: relative; justify-self: start; width: min(100%, 520px); }
+      .feature { display: grid; gap: .9rem var(--gap); align-content: start; }
+      .feature__art { position: relative; justify-self: start; width: min(100%, 560px); }
       .feature__art img { width: 100%; height: auto; }
-      .feature__art .sticker { position: absolute; right: -2%; bottom: -4%; }
-      .feature__title { font-weight: 400; font-size: clamp(2.2rem, 4.6vw, 4.4rem); line-height: .88; text-transform: uppercase; letter-spacing: -.015em; margin-top: .4rem; }
+      .feature__art .sticker { position: absolute; right: 2%; bottom: -6%; }
+      .feature__art:hover .sticker { transform: rotate(-3deg) scale(1.08); }
+      .feature__title { font-size: clamp(2.4rem, 5vw, 4.8rem); line-height: .88; text-transform: uppercase; letter-spacing: -.02em; margin-top: .6rem; }
       .lede { font-size: clamp(1.15rem, 1.8vw, 1.55rem); line-height: 1.15; max-width: 34ch; }
-      .body { font-size: 1.0625rem; line-height: 1.3; max-width: 62ch; columns: 1; }
+      .body { font-size: 1.0625rem; line-height: 1.3; max-width: 62ch; }
 
-      .why { display: grid; gap: .3rem; align-content: start; position: relative; }
-      .why__art { width: 100%; max-width: 420px; height: auto; }
+      .why { display: grid; gap: .3rem; align-content: start; }
+      .why__art { width: 100%; max-width: 440px; height: auto; }
       .why__intro { font-size: 1.125rem; line-height: 1.25; margin-bottom: .8rem; }
       .facts { display: grid; gap: .9rem; }
-      .facts li { position: relative; padding-left: 1.1rem; font-size: 1rem; line-height: 1.3; hyphens: auto; }
-      .facts li::before { content: ""; position: absolute; left: .1rem; top: .5em; width: .42rem; height: .42rem; background: var(--brand-red); }
-      .bulletin { margin-top: 1rem; padding: .6rem .7rem; border: var(--rule-thin) solid var(--brand-red); display: grid; gap: .15rem; }
+      .facts li { position: relative; padding-left: 1.2rem; font-size: 1rem; line-height: 1.3; hyphens: auto; }
+      .facts li::before { content: ""; position: absolute; left: .1rem; top: .45em; width: .5rem; height: .5rem; background: var(--brand-red); border-radius: var(--r-xs); }
+      .bulletin { margin-top: 1rem; padding: .7rem .85rem; border: var(--rule-thin) solid var(--brand-red); border-radius: var(--r-md); display: grid; gap: .15rem; }
 
-      .flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 1.4rem; counter-reset: step; }
-      .step { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: .5rem; align-items: start; }
+      .flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1.8rem; }
+      .step { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: .6rem; align-items: start; }
       .step--long { grid-column: 1 / -1; }
       .step p { font-size: 1rem; line-height: 1.25; transform: rotate(var(--tilt, 0deg)); transform-origin: left top; transition: transform .14s steps(3); }
       .step:nth-child(3n+1) p { --tilt: -2deg; }
       .step:nth-child(3n+2) p { --tilt: 1.5deg; }
       .step:hover p { transform: rotate(0deg) translateX(4px); }
-      .arrow-svg { width: 3.2rem; height: 3.2rem; color: var(--brand-red); transform: rotate(var(--r, 0deg)); transition: transform .16s steps(3); }
+      .arrow-svg { width: 4rem; height: 4rem; color: var(--brand-red); transform: rotate(var(--r, 0deg)); transition: transform .16s steps(3); }
       .step:hover .arrow-svg { transform: rotate(calc(var(--r, 0deg) + 20deg)) scale(1.12); }
 
-      .quiz-wrap { background: var(--paper); border-top: var(--rule) solid var(--brand-red); border-bottom: var(--rule-thin) solid var(--brand-red); padding: var(--gap); }
-      .quiz__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-bottom: var(--rule) solid var(--brand-red); padding-bottom: .8rem; margin-bottom: 1rem; }
+      .quiz-wrap { margin-top: calc(var(--gap) * 2); background: var(--paper); border-radius: var(--r-lg); padding: var(--gap); }
+      .quiz__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
       .quiz__head .story__h { margin: 0; }
       .quiz__form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
       .q { border: 0; display: grid; gap: .45rem; align-content: start; }
       .q legend { font-size: 1.1rem; line-height: 1.15; padding: 0; margin-bottom: .5rem; }
       .q label { display: block; cursor: pointer; }
       .q label input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-      .q label span { display: block; padding: .4rem .55rem; border: var(--rule-thin) solid transparent; font-size: 1rem; line-height: 1.2; transition: background .08s steps(2), color .08s steps(2); }
+      .q label span { display: block; padding: .45rem .6rem; border: var(--rule-thin) solid transparent; border-radius: var(--r-md); font-size: 1rem; line-height: 1.2; transition: background .08s steps(2), color .08s steps(2); }
       .q label span b { font-weight: 400; }
       .q label:hover span { border-color: var(--brand-red); }
       .q label input:checked + span { background: var(--brand-red); color: var(--white); }
-      .q label input:focus-visible + span { outline: 4px solid var(--black); outline-offset: 2px; }
+      .q label input:focus-visible + span { outline: 3px solid var(--brand-red); outline-offset: 2px; }
       .key ul { margin: .4rem 0 .9rem; display: grid; gap: .1rem; }
       .key p, .key li { font-size: 1rem; line-height: 1.25; }
       .quiz__result { font-size: clamp(1.4rem, 2.6vw, 2.2rem) !important; line-height: 1 !important; text-transform: uppercase; min-height: 1em; }
-      .quiz__result:not(:empty) { background: var(--brand-red); color: var(--white); padding: .6rem .7rem; }
-      .credits { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: .6rem var(--gap); border-top: var(--rule-thin) solid var(--brand-red); }
+      .quiz__result:not(:empty) { background: var(--brand-red); color: var(--white); padding: .7rem .85rem; border-radius: var(--r-md); }
+      .credits { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.4rem 0 0; }
 
       @media (min-width: 900px) {
         .story__top { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
-        .story__top > * + * { border-top: 0; border-left: var(--rule-thin) solid var(--brand-red); }
-        .story__mid { grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr); border-top: var(--rule) solid var(--brand-red); }
-        .story__mid > * + * { border-top: 0; border-left: var(--rule-thin) solid var(--brand-red); }
-        .feature { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap); }
+        .story__mid { grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr); }
+        .feature { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
         .feature__art { grid-column: 1 / -1; }
         .feature__title, .lede { grid-column: 1; }
         .body { grid-column: 2; grid-row: 2 / span 2; align-self: start; }
         .feature__title { align-self: end; }
         .quiz__form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .quiz__form .key { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--gap); }
-        .quiz__form .key p:first-child { grid-column: 1; }
-        .quiz__form .key ul { grid-column: 1; }
+        .quiz__form .key p:first-child, .quiz__form .key ul { grid-column: 1; }
         .quiz__result { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
       }
-      @media (max-width: 640px) {
-        .flow { grid-template-columns: minmax(0, 1fr); }
-      }
+      @media (max-width: 640px) { .flow { grid-template-columns: minmax(0, 1fr); } }
 
       /* ---------- classifieds ---------- */
-      .classifieds { border-bottom: var(--rule) solid var(--brand-red); background: var(--paper); }
-      .classifieds__grid { display: grid; grid-template-columns: 1fr; }
-      .ad { padding: var(--gap); border-top: var(--rule-thin) solid var(--brand-red); display: grid; gap: .8rem; align-content: start; }
-      .ad:first-child { border-top: 0; }
-      .ad h2 { font-weight: 400; font-size: clamp(2.4rem, 5vw, 4.5rem); line-height: .86; text-transform: uppercase; letter-spacing: -.015em; }
+      .classifieds__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--gap) * 1.2); padding-bottom: calc(var(--gap) * 2); }
+      .ad { display: grid; gap: .8rem; align-content: start; }
+      .ad h3 { font-size: clamp(2.4rem, 5vw, 4.5rem); line-height: .86; text-transform: uppercase; letter-spacing: -.02em; }
       .ad address { font-style: normal; font-size: clamp(1.5rem, 2.6vw, 2.3rem); line-height: 1.05; text-transform: uppercase; }
-      .ad dl { display: grid; grid-template-columns: auto 1fr; gap: 0 1rem; font-size: clamp(1.2rem, 2vw, 1.7rem); text-transform: none; }
+      .ad dl { display: grid; grid-template-columns: auto 1fr; gap: 0 1rem; font-size: clamp(1.2rem, 2vw, 1.7rem); }
       .ad dt, .ad dd { padding: .5rem 0; border-top: var(--rule-thin) solid var(--brand-red); }
       .ad dd { text-align: right; }
-      .ad .stamp {
-        justify-self: start; border: var(--rule) solid var(--brand-red); padding: .35rem .7rem; text-transform: uppercase;
-        transform: rotate(-3deg); letter-spacing: .08em; font-size: .9rem;
-      }
-      @media (min-width: 900px) {
-        .classifieds__grid { grid-template-columns: 1fr 1fr 1fr; }
-        .ad { border-top: 0; border-left: var(--rule-thin) solid var(--brand-red); }
-        .ad:first-child { border-left: 0; }
-      }
+      .ad .stamp { justify-self: start; border: var(--rule) solid var(--brand-red); border-radius: var(--r-md); padding: .35rem .7rem; text-transform: uppercase; transform: rotate(-3deg); letter-spacing: .08em; font-size: .9rem; }
+      @media (min-width: 900px) { .classifieds__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
       /* ---------- call to action ---------- */
-      .cta { background: var(--black); color: var(--white); border-bottom: var(--rule) solid var(--brand-red); }
-      .cta a.cta__link { display: block; text-decoration: none; padding: clamp(1rem, 3vw, 2.4rem) var(--gap) clamp(.6rem, 2vw, 1.6rem); }
-      .cta .fit { color: var(--white); }
-      .cta a.cta__link:hover .fit, .cta a.cta__link:focus-visible .fit { color: var(--brand-red); -webkit-text-stroke: 0; }
-      .cta a.cta__link:hover { background: var(--white); }
-      .cta a.cta__link:hover .fit { color: var(--brand-red); }
-      .cta__meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1.5rem; padding: .7rem var(--gap); border-top: var(--rule-thin) solid var(--white); }
-      .cta a.cta__link:focus-visible { outline-color: var(--brand-red); outline-offset: -6px; }
+      .cta { padding-top: calc(var(--gap) * 1.4); padding-bottom: calc(var(--gap) * 2.4); }
+      .cta__link { display: block; text-decoration: none; }
+      .cta__link .fit-wrap { margin: 0; }
+      .cta__link:hover .fit { color: transparent; -webkit-text-stroke: 2px var(--brand-red); }
+      .cta__meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1.5rem; padding-top: .8rem; border-top: var(--rule) solid var(--brand-red); margin-top: .6rem; }
 
-      /* ---------- footer ---------- */
-      footer.colophon { text-align: center; padding: 1.5rem var(--gap) 3rem; }
-      footer .rule-double { margin-bottom: 1.5rem; }
-      .social-links {
-        display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem 1rem;
-        font-size: clamp(1rem, 2.2vw, 1.5rem); text-transform: uppercase; color: var(--brand-red);
-      }
-      .social-links a { color: inherit; text-decoration: none; padding: .15rem .1rem; }
-      .social-links a:hover { background: var(--brand-red); color: var(--white); }
-      .colophon__small { margin-top: 1.2rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+      /* ---------- footer: red card revealed under the white sheet ---------- */
+      .colophon { background: var(--brand-red); color: var(--white); padding: calc(var(--gap) * 1.6) var(--page) var(--gap); display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--gap) * 1.4); align-content: space-between; min-height: min(78vh, 760px); }
+      .reveal-footer .colophon { position: fixed; left: 0; right: 0; bottom: 0; z-index: 0; }
+      .colophon :focus-visible { outline-color: var(--white); }
+      .colophon__top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--gap); flex-wrap: wrap; }
+      .colophon__logo { width: clamp(80px, 9vw, 120px); height: auto; }
+      .colophon__mid { display: grid; gap: var(--gap); }
+      .colophon__info { font-size: clamp(1.4rem, 3.2vw, 2.6rem); line-height: 1.08; text-transform: uppercase; display: grid; gap: .1em; }
+      .social-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; font-size: clamp(1.1rem, 2.4vw, 1.7rem); text-transform: uppercase; }
+      .social-links a { color: inherit; text-decoration: none; padding: .15rem .4rem; border-radius: var(--r-sm); }
+      .social-links a:hover { background: var(--white); color: var(--brand-red); }
+      .colophon .fit-wrap { margin: 0; }
+      .colophon .fit { transform-origin: left bottom; }
+      .colophon__small { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: var(--rule-thin) solid var(--white); padding-top: .8rem; }
+      @media (min-width: 900px) { .colophon__mid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; } }
 
       /* ---------- motion (JS-enhanced; content is visible without it) ---------- */
       .js .reveal { clip-path: inset(0 0 100% 0); transition: clip-path .7s cubic-bezier(.7, 0, .2, 1); }
@@ -435,14 +362,9 @@ const results = ["Black Bear", "Grizzly", "Polar Bear", "You are not a bear"];
       .js .rise.in { opacity: 1; transform: none; }
 
       @media (max-width: 640px) {
-        .masthead__bar { grid-template-columns: 1fr auto; }
-        .masthead__dateline { grid-column: 1 / -1; grid-row: 2; padding-top: .3rem; border-top: var(--rule-thin) solid var(--brand-red); margin-top: .5rem; }
-        .nav { grid-column: 2; grid-row: 1; flex-direction: column; align-items: flex-end; }
-        .brand-logo-link { justify-self: start; }
         .side__pair { grid-template-columns: 1fr; }
         .side__pair > div + div { border-left: 0; padding-left: 0; border-top: var(--rule) solid var(--brand-red); padding-top: var(--gap); }
       }
-
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .ticker__track { animation: none; }
@@ -453,53 +375,62 @@ const results = ["Black Bear", "Grizzly", "Polar Bear", "You are not a bear"];
     </style>
   </head>
   <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="arr" viewBox="0 0 60 60"><path d="M4 22h30V6l22 24-22 24V38H4z" /></symbol>
+    </svg>
     <a class="skip" href="#main">Skip to content</a>
 
-    <div class="ticker" role="marquee" aria-label="OPEN NOW. 380 BROOME ST. HOURS: 8am-4pm M-F, 9am-4pm S-S">
-      <div class="ticker__track" aria-hidden="true">
-        {Array.from({ length: 8 }).map(() => (
-          <span>OPEN NOW ★ 380 BROOME ST ★ HOURS: 8am-4pm M-F, 9am-4pm S-S ★ all day breakfast burritos • COLORADO green chile • coffee • SODA ★</span>
-        ))}
+    <div class="paper">
+      <div class="ticker" role="marquee" aria-label="OPEN NOW. 380 BROOME ST. HOURS: 8am-4pm M-F, 9am-4pm S-S">
+        <div class="ticker__track" aria-hidden="true">
+          {Array.from({ length: 8 }).map(() => (
+            <span>OPEN NOW → 380 BROOME ST → HOURS: 8am-4pm M-F, 9am-4pm S-S → all day breakfast burritos • COLORADO green chile • coffee • SODA →</span>
+          ))}
+        </div>
       </div>
-    </div>
 
-    <header class="masthead">
-      <div class="masthead__bar">
-        <p class="masthead__dateline label">
-          <span>New York, NY</span>
-          <strong id="dateline">380 BROOME ST</strong>
-        </p>
-        <a class="brand-logo-link" href="/" aria-label="BurritoBear — home">
-          <img class="brand-logo" src="/bb-logo-s.svg" alt="BurritoBear" width="496" height="503" />
-        </a>
-        <nav class="nav label" aria-label="Sections">
-          <a href="#menu">Menu</a>
-          <a href="#story">Story</a>
-          <a href="#find-us">Find Us</a>
-          <a href="#order">Order</a>
-        </nav>
-      </div>
-      <div class="sheet" style="border-top:0;border-bottom:0;margin-top:0"><div class="rule-double" aria-hidden="true"></div></div>
-    </header>
+      <header class="masthead col">
+        <div class="masthead__bar">
+          <a class="brand-logo-link" href="/" aria-label="BurritoBear — home">
+            <img class="brand-logo" src="/bb-logo-s.svg" alt="BurritoBear" width="496" height="503" />
+          </a>
+          <nav class="nav" aria-label="Sections">
+            <a class="chip" href="#menu">Menu</a>
+            <a class="chip" href="#story">Story</a>
+            <a class="chip" href="#find-us">Find Us</a>
+            <a class="chip chip--solid" href="#order">Order</a>
+          </nav>
+        </div>
+        <p class="dateline label"><span>New York, NY</span><strong id="dateline" style="font-weight:400">380 BROOME ST</strong></p>
+      </header>
 
-    <main id="main">
-      <section class="sheet front" aria-label="Front page">
-        <h1 class="opening-announcement">
-          <span class="fit-wrap"><span class="fit" data-fit tabindex="-1">OPEN NOW</span></span>
-          <span class="opening-details">
-            <span class="opening-details__addr">380 BROOME ST</span>
-            <span class="opening-details__hours">HOURS: <span class="nb">8am-4pm M-F,</span> <span class="nb">9am-4pm S-S</span></span>
-          </span>
-        </h1>
+      <main id="main">
+        <section class="hero col" aria-label="Front page">
+          <h1 class="opening-announcement">
+            <span class="fit-wrap"><span class="fit" data-fit tabindex="-1">OPEN NOW</span></span>
+            <span class="opening-details">
+              <span class="opening-details__addr">380 BROOME ST</span>
+              <svg class="arr" aria-hidden="true"><use href="#arr" /></svg>
+              <span class="opening-details__hours">HOURS: <span class="nb">8am-4pm M-F,</span> <span class="nb">9am-4pm S-S</span></span>
+            </span>
+          </h1>
 
-        <div class="front__grid">
-          <div class="front__cell">
+          <div class="hero__grid">
+            <div>
+              <ul class="tagline">
+                {tagline.map((t, i) => (
+                  <li class="rise" style={`transition-delay:${i * 70}ms`}><svg class="arr" aria-hidden="true"><use href="#arr" /></svg><span>{t}</span></li>
+                ))}
+              </ul>
+              <div class="hero__order">
+                <a href={ORDER_URL} target="_blank" rel="noopener noreferrer" class="contact-btn order-btn">Order Pickup <svg class="arr" aria-hidden="true"><use href="#arr" /></svg></a>
+                <p class="label">OPEN NOW — 380 BROOME ST</p>
+              </div>
+            </div>
+
             <figure class="bear">
               <div class="bear__frame reveal" role="img" aria-label="A red line-drawn bear in a cowboy hat yawns, naps, and stretches">
-                <video
-                  autoplay muted loop playsinline preload="metadata"
-                  poster="/bearhomepage-poster.jpg" aria-hidden="true" tabindex="-1"
-                >
+                <video autoplay muted loop playsinline preload="metadata" poster="/bearhomepage-poster.jpg" aria-hidden="true" tabindex="-1">
                   <source src="/bearhomepage.webm" type="video/webm" />
                   <source src="/bearhomepage.mp4" type="video/mp4" />
                 </video>
@@ -507,171 +438,172 @@ const results = ["Black Bear", "Grizzly", "Polar Bear", "You are not a bear"];
               <figcaption class="label"><span>Fig. 1</span><span>BurritoBear</span></figcaption>
             </figure>
           </div>
+        </section>
 
-          <div class="front__cell tagline">
-            <p class="label">In this edition</p>
-            <ul>
-              {tagline.map((t, i) => (
-                <li class="rise" style={`transition-delay:${i * 70}ms`}><span>{t}</span><i aria-hidden="true">0{i + 1}</i></li>
-              ))}
-            </ul>
-          </div>
+        <div class="scallop" aria-hidden="true"></div>
 
-          <div class="front__cell order-block">
-            <p class="big">OPEN NOW — 380 BROOME ST</p>
-            <a href={ORDER_URL} target="_blank" rel="noopener noreferrer" class="contact-btn order-btn">Order Pickup <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </section>
-
-      <section class="sheet menu" id="menu" aria-labelledby="menu-title" style="margin-top:var(--page)">
-        <div class="section-head label"><span>Page 2</span><span>All prices in USD</span></div>
-        <h2 class="menu__title"><span class="fit-wrap"><span class="fit" id="menu-title" data-fit style="font-size:14vw">THE MENU</span></span></h2>
-        <div class="menu__cols">
-          {burritos.map((b) => (
-            <article class="item rise">
-              <h3 class="item__name"><span>{b.name[0]}</span><span>{b.name[1]}</span></h3>
-              <div class="item__row"><span class="price"><b>$</b><i>{b.price}</i></span></div>
-              <p class="item__copy">{b.copy}</p>
-              <p class="item__kcal">{b.kcal}</p>
-            </article>
-          ))}
-          <aside class="side rise" aria-label="Salsas, add-ons and drinks">
-            <div class="side__pair">
-              <div><h3>SALSAS</h3><p>Habanero / Dreamy Red</p><p class="p">$2.5</p></div>
-              <div><h3>ADD</h3><p>Bacon / Chorizo</p><p class="p">$2.5</p></div>
-            </div>
-            <div class="drinks">
-              <h3>DRINKS</h3>
-              <ul>
-                {drinks.map((d) => (<li data-price="$3"><span>{d}</span><hr aria-hidden="true" /></li>))}
-              </ul>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <section class="sheet story" id="story" aria-labelledby="story-title" style="margin-top:var(--page)">
-        <div class="section-head label"><span>Page 3</span><span>Burrito Bear Magazine</span></div>
-
-        <div class="story__top">
-          <div class="cover">
-            <p class="cover__issue">ISSUE N&ordm; 1</p>
-            <img class="cover__bear" src="/story/bear-reading.png" alt="A red illustrated bear in a cowboy hat reads a newspaper" width="552" height="584" loading="lazy" />
-            <h2 class="cover__title" id="story-title">
-              <span class="fit-wrap"><span class="fit" data-fit>BURRITO</span></span>
-              <span class="fit-wrap"><span class="fit" data-fit>BEAR</span></span>
-              <span class="fit-wrap"><span class="fit" data-fit>MAGAZINE</span></span>
-            </h2>
-          </div>
-
-          <article class="feature">
-            <div class="feature__art">
-              <img src="/story/colorado.png" alt="" width="638" height="496" loading="lazy" />
-              <span class="sticker" aria-hidden="true">LET&rsquo;S<br />START</span>
-            </div>
-            <h3 class="feature__title">THE PATH OF<br />THE CHILE (OF YOU)</h3>
-            <p class="lede">Go with us on this: you, brave customer, are holding yourself in your hand. For this journey, in mind, body, and spirit, you are a green chile pepper. How did you get here?</p>
-            <p class="body">It&rsquo;s a tale thousands of years long. Your family tree spiders out in many directions. You are the product of long journeys, the toil of calloused hands, iteration in the pursuit of bigger and better. You have weathered sun, heavy rain, and frost. You wouldn&rsquo;t have made it here, all the way to New York City, without risk and a lot of luck. It&rsquo;s very dramatic. Strap in&hellip;</p>
-          </article>
-        </div>
-
-        <div class="story__mid">
-          <article class="why">
-            <img class="why__art" src="/story/bears-forest.png" alt="" width="630" height="365" loading="lazy" />
-            <h3 class="story__h">WHY BEARS?</h3>
-            <p class="why__intro">Because bears are cute and bears love burritos. Here are some fun facts about them:</p>
-            <ul class="facts">
-              {facts.map((f) => (<li>{f}</li>))}
-            </ul>
-            <p class="bulletin label"><span>THERE ARE 7 BEARS HIDING IN THIS BULLETIN.</span> <span>Can you find them all?</span></p>
-          </article>
-
-          <article class="places">
-            <h3 class="story__h story__h--xl">PLACES TO EAT<br />YOUR BURRITO</h3>
-            <ol class="flow">
-              {places.map((pl) => (
-                <li class={pl.long ? "step step--long" : "step"}>
-                  <svg class="arrow-svg" style={`--r:${pl.r}deg`} viewBox="0 0 60 60" aria-hidden="true" focusable="false"><path d="M4 22h30V6l22 24-22 24V38H4z" fill="currentColor" /></svg>
-                  <p>{pl.t}</p>
-                </li>
-              ))}
-            </ol>
-          </article>
-        </div>
-
-        <div class="quiz-wrap">
-          <article class="quiz" aria-labelledby="quiz-title">
-            <header class="quiz__head">
-              <h3 class="story__h story__h--xl" id="quiz-title">WHAT KIND OF<br />BEAR ARE YOU?</h3>
-              <span class="sticker sticker--tilt">Answer fast!<br />And honest!</span>
-            </header>
-            <form class="quiz__form" id="bear-quiz" onsubmit="return false">
-              {quiz.map((qq, qi) => (
-                <fieldset class="q">
-                  <legend>{qq.q}</legend>
-                  {qq.a.map((ans, ai) => (
-                    <label>
-                      <input type="radio" name={`q${qi}`} value={"ABCD"[ai]} />
-                      <span><b>{"ABCD"[ai]})</b> {ans}</span>
-                    </label>
-                  ))}
-                </fieldset>
-              ))}
-              <div class="key">
-                <p><u>RESULTS KEY:</u> If you answered&hellip;</p>
-                <ul>
-                  {results.map((r, i) => (<li>Mostly {"ABCD"[i]} &mdash; {r}.</li>))}
-                </ul>
-                <p class="quiz__result" id="quiz-result" role="status" aria-live="polite"></p>
+        <section class="menu section col" id="menu" aria-labelledby="menu-title" style="padding-top:calc(var(--gap)*1.4)">
+          <div class="kicker label"><span>Page 2</span><span>All prices in USD</span></div>
+          <h2 class="section__title"><span class="fit-wrap"><span class="fit" id="menu-title" data-fit>THE MENU</span></span></h2>
+          <div class="menu__cols">
+            {burritos.map((b) => (
+              <article class="item rise">
+                <h3 class="item__name"><span>{b.name[0]}</span><span>{b.name[1]}</span></h3>
+                <div class="item__row"><span class="price"><b>$</b><i>{b.price}</i></span></div>
+                <p class="item__copy">{b.copy}</p>
+                <p class="item__kcal">{b.kcal}</p>
+              </article>
+            ))}
+            <aside class="side rise" aria-label="Salsas, add-ons and drinks">
+              <div class="side__pair">
+                <div><h3>SALSAS</h3><p>Habanero / Dreamy Red</p><p class="p">$2.5</p></div>
+                <div><h3>ADD</h3><p>Bacon / Chorizo</p><p class="p">$2.5</p></div>
               </div>
-            </form>
-          </article>
+              <div class="drinks">
+                <h3>DRINKS</h3>
+                <ul>
+                  {drinks.map((d) => (<li data-price="$3"><span>{d}</span><hr aria-hidden="true" /></li>))}
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <div class="scallop scallop--flip" aria-hidden="true"></div>
+
+        <section class="story section col" id="story" aria-labelledby="story-title" style="padding-top:calc(var(--gap)*1.4)">
+          <div class="kicker label"><span>Page 3</span><span>Burrito Bear Magazine</span></div>
+
+          <div class="story__top" style="padding-top:var(--gap)">
+            <div class="cover">
+              <p class="cover__issue">ISSUE N&ordm; 1</p>
+              <img class="cover__bear" src="/story/bear-reading.png" alt="A red illustrated bear in a cowboy hat reads a newspaper" width="552" height="584" loading="lazy" />
+              <h2 class="cover__title" id="story-title">
+                <span class="fit-wrap"><span class="fit" data-fit>BURRITO</span></span>
+                <span class="fit-wrap"><span class="fit" data-fit>BEAR</span></span>
+                <span class="fit-wrap"><span class="fit" data-fit>MAGAZINE</span></span>
+              </h2>
+            </div>
+
+            <article class="feature">
+              <div class="feature__art">
+                <img src="/story/colorado.png" alt="" width="638" height="496" loading="lazy" />
+                <span class="sticker" aria-hidden="true">LET&rsquo;S<br />START</span>
+              </div>
+              <h3 class="feature__title">THE PATH OF<br />THE CHILE (OF YOU)</h3>
+              <p class="lede">Go with us on this: you, brave customer, are holding yourself in your hand. For this journey, in mind, body, and spirit, you are a green chile pepper. How did you get here?</p>
+              <p class="body">It&rsquo;s a tale thousands of years long. Your family tree spiders out in many directions. You are the product of long journeys, the toil of calloused hands, iteration in the pursuit of bigger and better. You have weathered sun, heavy rain, and frost. You wouldn&rsquo;t have made it here, all the way to New York City, without risk and a lot of luck. It&rsquo;s very dramatic. Strap in&hellip;</p>
+            </article>
+          </div>
+
+          <div class="story__mid">
+            <article class="why">
+              <img class="why__art" src="/story/bears-forest.png" alt="" width="630" height="365" loading="lazy" />
+              <h3 class="story__h">WHY BEARS?</h3>
+              <p class="why__intro">Because bears are cute and bears love burritos. Here are some fun facts about them:</p>
+              <ul class="facts">
+                {facts.map((f) => (<li>{f}</li>))}
+              </ul>
+              <p class="bulletin label"><span>THERE ARE 7 BEARS HIDING IN THIS BULLETIN.</span> <span>Can you find them all?</span></p>
+            </article>
+
+            <article class="places">
+              <h3 class="story__h story__h--xl">PLACES TO EAT<br />YOUR BURRITO</h3>
+              <ol class="flow">
+                {places.map((pl) => (
+                  <li class={pl.long ? "step step--long" : "step"}>
+                    <svg class="arrow-svg" style={`--r:${pl.r}deg`} viewBox="0 0 60 60" aria-hidden="true" focusable="false"><use href="#arr" fill="currentColor" /></svg>
+                    <p>{pl.t}</p>
+                  </li>
+                ))}
+              </ol>
+            </article>
+          </div>
+
+          <div class="quiz-wrap">
+            <article class="quiz" aria-labelledby="quiz-title">
+              <header class="quiz__head">
+                <h3 class="story__h story__h--xl" id="quiz-title">WHAT KIND OF<br />BEAR ARE YOU?</h3>
+                <span class="sticker sticker--tilt">Answer fast!<br />And honest!</span>
+              </header>
+              <form class="quiz__form" id="bear-quiz" onsubmit="return false">
+                {quiz.map((qq, qi) => (
+                  <fieldset class="q">
+                    <legend>{qq.q}</legend>
+                    {qq.a.map((ans, ai) => (
+                      <label>
+                        <input type="radio" name={`q${qi}`} value={"ABCD"[ai]} />
+                        <span><b>{"ABCD"[ai]})</b> {ans}</span>
+                      </label>
+                    ))}
+                  </fieldset>
+                ))}
+                <div class="key">
+                  <p><u>RESULTS KEY:</u> If you answered&hellip;</p>
+                  <ul>
+                    {results.map((r, i) => (<li>Mostly {"ABCD"[i]} &mdash; {r}.</li>))}
+                  </ul>
+                  <p class="quiz__result" id="quiz-result" role="status" aria-live="polite"></p>
+                </div>
+              </form>
+            </article>
+          </div>
+
+          <p class="credits label"><span>Written by C.C.</span><span>Designed by CM.SUPPLY</span></p>
+        </section>
+
+        <div class="scallop" aria-hidden="true" style="margin-top:calc(var(--gap)*1.6)"></div>
+
+        <section class="classifieds section col" id="find-us" aria-labelledby="class-title" style="padding-top:calc(var(--gap)*1.4)">
+          <div class="kicker label"><span>Classifieds</span><span id="class-title">Location &amp; Hours</span></div>
+          <div class="classifieds__grid" style="padding-top:var(--gap)">
+            <div class="ad rise">
+              <p class="label">Find us</p>
+              <h3>OPEN NOW</h3>
+              <span class="stamp">Take-out</span>
+            </div>
+            <div class="ad rise">
+              <p class="label">Address</p>
+              <address>380 BROOME ST<br />New York, NY</address>
+            </div>
+            <div class="ad rise">
+              <p class="label">Hours</p>
+              <dl>
+                <dt>M-F</dt><dd>8am-4pm</dd>
+                <dt>S-S</dt><dd>9am-4pm</dd>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <section class="cta col" id="order" aria-label="Order">
+          <a class="cta__link" href={ORDER_URL} target="_blank" rel="noopener noreferrer">
+            <span class="fit-wrap"><span class="fit" data-fit>ORDER PICKUP <svg class="arr" aria-hidden="true"><use href="#arr" /></svg></span></span>
+          </a>
+          <div class="cta__meta label"><span>380 BROOME ST</span><span>HOURS: <span class="nb">8am-4pm M-F,</span> <span class="nb">9am-4pm S-S</span></span></div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="colophon" id="footer">
+      <div class="colophon__top">
+        <img class="colophon__logo" src="/bb-logo-s-white.svg" alt="BurritoBear" width="496" height="503" loading="lazy" />
+        <div class="social-links">
+          <a href={MAIL_URL}>Contact Us</a>
+          <span aria-hidden="true">&bull;</span>
+          <a href={INSTA_URL} target="_blank" rel="noopener noreferrer">Insta</a>
+          <span aria-hidden="true">&bull;</span>
+          <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer">TikTok</a>
         </div>
-
-        <p class="credits label"><span>Written by C.C.</span><span>Designed by CM.SUPPLY</span></p>
-      </section>
-
-      <section class="sheet classifieds" id="find-us" aria-labelledby="class-title" style="margin-top:var(--page)">
-        <div class="section-head label"><span>Classifieds</span><span id="class-title">Location &amp; Hours</span></div>
-        <div class="classifieds__grid">
-          <div class="ad rise">
-            <p class="label">Find us</p>
-            <h2>OPEN NOW</h2>
-            <span class="stamp">Take-out</span>
-          </div>
-          <div class="ad rise">
-            <p class="label">Address</p>
-            <address>380 BROOME ST<br />New York, NY</address>
-          </div>
-          <div class="ad rise">
-            <p class="label">Hours</p>
-            <dl>
-              <dt>M-F</dt><dd>8am-4pm</dd>
-              <dt>S-S</dt><dd>9am-4pm</dd>
-            </dl>
-          </div>
-        </div>
-      </section>
-
-      <section class="sheet cta" id="order" aria-label="Order" style="margin-top:var(--page)">
-        <a class="cta__link" href={ORDER_URL} target="_blank" rel="noopener noreferrer">
-          <span class="fit-wrap"><span class="fit" data-fit>ORDER PICKUP →</span></span>
-        </a>
-        <div class="cta__meta label"><span>380 BROOME ST</span><span>HOURS: <span class="nb">8am-4pm M-F,</span> <span class="nb">9am-4pm S-S</span></span></div>
-      </section>
-    </main>
-
-    <footer class="colophon sheet" style="margin:var(--page) var(--page) 0">
-      <div class="rule-double" aria-hidden="true"></div>
-      <div class="social-links">
-        <a href={MAIL_URL}>Contact Us</a>
-        <span aria-hidden="true">&bull;</span>
-        <a href={INSTA_URL} target="_blank" rel="noopener noreferrer">Insta</a>
-        <span aria-hidden="true">&bull;</span>
-        <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer">TikTok</a>
       </div>
-      <p class="colophon__small label"><span>BurritoBear</span><span>380 Broome St, New York</span></p>
+      <div class="colophon__mid">
+        <p class="colophon__info"><span>OPEN NOW</span><span>380 BROOME ST</span><span>HOURS: <span class="nb">8am-4pm M-F,</span> <span class="nb">9am-4pm S-S</span></span></p>
+        <div><a href={ORDER_URL} target="_blank" rel="noopener noreferrer" class="contact-btn contact-btn--onred">Order Pickup <svg class="arr" aria-hidden="true"><use href="#arr" /></svg></a></div>
+      </div>
+      <div>
+        <span class="fit-wrap"><span class="fit" data-fit aria-hidden="true">BurritoBear</span></span>
+        <p class="colophon__small label"><span>BurritoBear</span><span>380 Broome St, New York</span></p>
+      </div>
     </footer>
 
     <script is:inline>
@@ -693,7 +625,21 @@ const results = ["Black Bear", "Grizzly", "Polar Bear", "You are not a bear"];
             var w = el.scrollWidth, avail = box.clientWidth;
             if (w > 0 && avail > 0) el.style.fontSize = Math.floor((100 * avail) / w) + "px";
           });
+          revealFooter();
         }
+
+        // Red footer sits fixed underneath the white sheet; the sheet scrolls away to uncover it.
+        function revealFooter() {
+          var f = document.getElementById("footer");
+          if (!f) return;
+          d.classList.remove("reveal-footer");
+          var h = f.offsetHeight;
+          if (h && h < window.innerHeight * 0.98) {
+            d.style.setProperty("--footer-h", h + "px");
+            d.classList.add("reveal-footer");
+          }
+        }
+
         fit();
         window.addEventListener("resize", fit);
         window.addEventListener("load", fit);
@@ -711,7 +657,6 @@ const results = ["Black Bear", "Grizzly", "Polar Bear", "You are not a bear"];
           els.forEach(function (e) { io.observe(e); });
         }
 
-
         // "What kind of bear are you?" — tally answers, reveal the result.
         var form = document.getElementById("bear-quiz");
         if (form) {
@@ -726,7 +671,7 @@ const results = ["Black Bear", "Grizzly", "Polar Bear", "You are not a bear"];
             if (n < 3) { out.textContent = ""; return; }
             var best = "A";
             ["B", "C", "D"].forEach(function (k) { if (counts[k] > counts[best]) best = k; });
-            out.textContent = "Mostly " + best + " \u2014 " + names[best] + ".";
+            out.textContent = "Mostly " + best + " — " + names[best] + ".";
           });
         }
 
