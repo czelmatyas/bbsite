@@ -48,7 +48,10 @@ const merch = [
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@700;800;900&family=Nunito:wght@700;800&display=swap" rel="stylesheet" />
     <style is:global>
-      :root{--red:#ed1c24;--paper:#f9f6f2;--white:#fff;--m:48px;--font-display:"Alfa Slab One","Rockwell","Georgia",serif;--font-head:"Arial Rounded MT Bold","Nunito","Arial",sans-serif;--font-body:"Nunito","Arial Rounded MT Bold",sans-serif;--font-label:"Archivo","Arial",sans-serif;--footer-h:0px}
+      @font-face{font-family:"TEX Sans";src:local("TEX:SANS"),local("TEX Sans"),url("/fonts/tex-sans.woff2") format("woff2"),url("/fonts/tex-sans.otf") format("opentype");font-weight:100 900;font-display:swap}
+      @font-face{font-family:"BB V3";src:local("BB V3"),url("/fonts/bb-v3.woff2") format("woff2"),url("/fonts/bb-v3.otf") format("opentype");font-weight:400;font-display:swap}
+      @font-face{font-family:"Arial Rounded MT Bold";src:local("Arial Rounded MT Bold"),local("ArialRoundedMTBold"),url("/fonts/arial-rounded-mt-bold.woff2") format("woff2"),url("/fonts/arial-rounded-mt-bold.ttf") format("truetype");font-weight:400 700;font-display:swap}
+      :root{--red:#ed1c24;--paper:#f9f6f2;--white:#fff;--m:48px;--font-display:"BB V3","Alfa Slab One","Rockwell","Georgia",serif;--font-head:"Arial Rounded MT Bold","Nunito","Arial",sans-serif;--font-body:"Nunito","Arial Rounded MT Bold",sans-serif;--font-label:"TEX Sans","Archivo","Arial",sans-serif;--footer-h:0px}
       *{box-sizing:border-box;margin:0;padding:0}
       html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
       body{background:var(--red);color:var(--red);font:700 18px/1.4 var(--font-body);overflow-x:hidden}
