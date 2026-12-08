@@ -279,9 +279,9 @@ const merch = [
         
       }
       @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rise{opacity:1;transform:none;transition:none}.btn,.board{transition:none}}
-      /* tablet & mobile: logo left, hamburger right */
+      /* tablet only (821–1199px): logo left, hamburger right */
       .burger{display:none}
-      @media (max-width:1199px){
+      @media (min-width:821px) and (max-width:1199px){
         header.top{grid-template-columns:1fr auto;grid-template-areas:none;justify-items:stretch;padding:10px var(--m);row-gap:0}
         header.top .dateline{display:none}
         header.top .logo{order:0;grid-column:1;justify-self:start}
