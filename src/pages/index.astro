@@ -221,15 +221,15 @@ const merch = [
       .mrow h3{font:700 clamp(20px,2.1vw,30px)/1.1 var(--font-head)}.mrow b{font:700 clamp(24px,2.6vw,36px)/1 var(--font-head)}
       .mgrid p{font:700 clamp(13px,1.2vw,15px)/1.4 var(--font-body);margin:10px 0 20px}
       /* footer */
-      footer.colophon{display:flex;flex-direction:column;justify-content:space-between;position:fixed;left:0;right:0;bottom:0;z-index:1;background:var(--red);color:#fff;padding:clamp(40px,7vw,110px) var(--m) 28px}
+      footer.colophon{display:flex;flex-direction:column;justify-content:space-between;position:fixed;left:0;right:0;bottom:0;z-index:1;background:var(--red);color:#fff;padding:clamp(20px,3vw,44px) var(--m) 24px}
       footer.static{position:relative}
       .word{margin:0}.word img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
-      .fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(32px,4.5vw,64px);align-items:start}
+      .fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(20px,2.4vw,36px);align-items:start}
       
       .fcols .col{font:700 clamp(13px,1.15vw,16px)/1.5 var(--font-head)}
       .fcols a{text-decoration:none;border-bottom:2px solid transparent}.fcols a:hover{border-color:#fff}
       .fcols .col h4{display:none}
-      .micro{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:clamp(32px,5vw,70px);font:700 12px/1.2 var(--font-head);letter-spacing:.08em;text-transform:uppercase}
+      .micro{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:clamp(20px,2.6vw,40px);font:700 12px/1.2 var(--font-head);letter-spacing:.08em;text-transform:uppercase}
       .js .rise{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.js .rise.in{opacity:1;transform:none}
       @media (max-width:1100px){nav.nav a{padding:10px 8px;--nx:8px}}
       @media (max-width:900px){header.top{grid-template-columns:1fr;justify-items:center;gap:14px}.dateline{display:none}.logo{order:-1}nav.nav{justify-content:center}}
@@ -422,7 +422,7 @@ const merch = [
         function reveal(){
           fit();
           var im=f.querySelector('.word img'),hd=document.querySelector('header.top');
-          if(im&&hd){im.style.height='0';var nw=f.offsetHeight,nat=im.parentNode.clientWidth*128/402,tg=innerHeight-hd.offsetHeight-nw;im.style.height=Math.max(110,Math.min(nat,tg))+'px';}
+          f.style.minHeight='';if(im&&hd){im.style.height='0';var nw=f.offsetHeight,nat=im.parentNode.clientWidth*128/402,tg=innerHeight-hd.offsetHeight-nw;im.style.height=Math.max(110,Math.min(nat,tg))+'px';}
           f.style.minHeight='';if(hd&&f.offsetHeight<innerHeight-hd.offsetHeight)f.style.minHeight=(innerHeight-hd.offsetHeight)+'px';
           var h=f.offsetHeight;
           if(h>=innerHeight*0.98){f.classList.add('static');s.style.marginBottom='0';}
