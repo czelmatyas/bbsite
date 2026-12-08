@@ -15,6 +15,34 @@ const burritos = [
   { name: ["BREAKFAST", "BURRITO"], price: "8", copy: "Chicken or pork, smothered in green chili and topped with cheese and tomatoes", kcal: "390 kcal" },
   { name: ["SMOTHERED", "BURRITO"], price: "8", copy: "Chicken or pork, smothered in green chili and topped with cheese and tomatoes", kcal: "390 kcal" },
 ];
+const facts = [
+  "Bears can smell food through unopened cans. Their noses are estimated to be several thousand times more sensitive than ours.",
+  "Wojtek the Bear was officially enlisted in the Polish Army. During WWII, Polish soldiers adopted the Syrian brown bear cub and he was eventually given a specific rank in the 22nd Artillery Supply Company so he could travel with the unit to Italy. Throughout the Battle of Monte Cassino, he helped the men move heavy ammunition crates and slept next to them for warmth during cold nights. After his service, he lived out his days in the Edinburgh Zoo. War hero. Legend.",
+  "The phrase \u201cbear market\u201d probably comes from an old proverb: \u201cDon\u2019t sell the bear\u2019s skin before you\u2019ve caught the bear.\u201d",
+  "Brown bears use their play-face, an open-mouth grin, to tell others they want to play. (I mean how adorable is that?)",
+  "A bear can gain over 100 pounds in a single month during hyperphagia\u2014the late-summer feeding frenzy before winter.",
+  "Giant pandas are technically carnivores. Their digestive system is still built for meat. They\u2019ve just committed very hard to bamboo.",
+];
+const places = [
+  { t: "Right outside (next to our cute statue).", r: 45 },
+  { t: "On the bus.", r: 135 },
+  { t: "Right before you lace up the skates at the Central Park Ice Arena.", r: 45 },
+  { t: "On your way to listen to someone play a harp in Elizabeth St. Garden.", r: 0 },
+  { t: "Minutes before you enter a darkened arthouse cinema to watch a nine hour documentary about wood, which your friends will really enjoy hearing about later.", r: 90 },
+  { t: "The locker room of your gym, which you are mostly a member of for the little soaps they have in the showers. You are constantly stealing their little soaps. It\u2019s not really a big deal to you because this gym is by no means a mom and pop shop, but what about the person who gets in the shower right after you? You know, before the janitor has the opportunity to restock? That person has walked into a predicament now, have they? What do you say about that? Just kidding, we don\u2019t care.", r: 225, long: true },
+  { t: "The office of your dentist.", r: 0 },
+  { t: "Your sister\u2019s pet-grooming business she opened for some reason.", r: -90 },
+  { t: "The rooftop patio of The Met.", r: -90 },
+  { t: "Your \u201cScience of Happiness\u201d class at New York University.", r: -45 },
+  { t: "THE ZOO.", r: 90 },
+  { t: "Your apartment. Where you live.", r: 0 },
+];
+const quiz = [
+  { q: "Someone\u2019s being a menace on the train, you\u2026", a: ["Growl a low, rumbly growl", "Stare at them for a long time", "Puff out your chest to appear larger", "Give a passive aggressive sigh and switch train cars"] },
+  { q: "Your happy place:", a: ["Nice and cozy in bed", "In nature", "On a giant iceberg", "The internet"] },
+  { q: "You like TV shows about:", a: ["Caves", "Salmon", "Big, dumb seals", "People getting murdered"] },
+];
+const results = ["Black Bear", "Grizzly", "Polar Bear", "You are not a bear"];
 ---
 
 <!doctype html>
@@ -271,6 +299,94 @@ const burritos = [
         .side { border-left: var(--rule) solid var(--brand-red); }
       }
 
+
+      /* ---------- story / magazine ---------- */
+      .story { border-bottom: var(--rule) solid var(--brand-red); }
+      .story__top, .story__mid { display: grid; grid-template-columns: minmax(0, 1fr); }
+      .story__top > *, .story__mid > * { padding: var(--gap); min-width: 0; }
+      .story__top > * + *, .story__mid > * + * { border-top: var(--rule-thin) solid var(--brand-red); }
+      .story__h { font-weight: 400; font-size: clamp(2rem, 3.4vw, 3rem); line-height: .9; text-transform: uppercase; letter-spacing: -.01em; margin: .6rem 0 1rem; }
+      .story__h--xl { font-size: clamp(2.2rem, 4.4vw, 4rem); }
+      .sticker {
+        display: inline-block; background: var(--brand-red); color: var(--white); text-transform: uppercase;
+        padding: .55rem .8rem; line-height: .95; font-size: 1.1rem; letter-spacing: .02em; transform: rotate(-9deg);
+        transition: transform .14s steps(3);
+      }
+      .sticker--tilt { background: transparent; color: var(--brand-red); border: var(--rule-thin) dashed var(--brand-red); font-size: .85rem; transform: rotate(-12deg); }
+      .feature__art:hover .sticker { transform: rotate(-3deg) scale(1.08); }
+
+      .cover { display: grid; gap: .6rem; justify-items: center; text-align: center; align-content: start; }
+      .cover__issue { font-size: clamp(1.2rem, 2vw, 1.7rem); text-transform: uppercase; letter-spacing: .02em; }
+      .cover__bear { width: min(62%, 320px); height: auto; margin: .4rem 0 .8rem; }
+      .cover__title { width: 100%; display: grid; gap: .1em; font-weight: 400; line-height: 1; }
+      .cover__title .fit-wrap { text-align: center; }
+      .cover__title .fit { line-height: .9; transform-origin: center; }
+
+      .feature { display: grid; gap: .9rem; align-content: start; }
+      .feature__art { position: relative; justify-self: start; width: min(100%, 520px); }
+      .feature__art img { width: 100%; height: auto; }
+      .feature__art .sticker { position: absolute; right: -2%; bottom: -4%; }
+      .feature__title { font-weight: 400; font-size: clamp(2.2rem, 4.6vw, 4.4rem); line-height: .88; text-transform: uppercase; letter-spacing: -.015em; margin-top: .4rem; }
+      .lede { font-size: clamp(1.15rem, 1.8vw, 1.55rem); line-height: 1.15; max-width: 34ch; }
+      .body { font-size: 1.0625rem; line-height: 1.3; max-width: 62ch; columns: 1; }
+
+      .why { display: grid; gap: .3rem; align-content: start; position: relative; }
+      .why__art { width: 100%; max-width: 420px; height: auto; }
+      .why__intro { font-size: 1.125rem; line-height: 1.25; margin-bottom: .8rem; }
+      .facts { display: grid; gap: .9rem; }
+      .facts li { position: relative; padding-left: 1.1rem; font-size: 1rem; line-height: 1.3; hyphens: auto; }
+      .facts li::before { content: ""; position: absolute; left: .1rem; top: .5em; width: .42rem; height: .42rem; background: var(--brand-red); }
+      .bulletin { margin-top: 1rem; padding: .6rem .7rem; border: var(--rule-thin) solid var(--brand-red); display: grid; gap: .15rem; }
+
+      .flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 1.4rem; counter-reset: step; }
+      .step { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: .5rem; align-items: start; }
+      .step--long { grid-column: 1 / -1; }
+      .step p { font-size: 1rem; line-height: 1.25; transform: rotate(var(--tilt, 0deg)); transform-origin: left top; transition: transform .14s steps(3); }
+      .step:nth-child(3n+1) p { --tilt: -2deg; }
+      .step:nth-child(3n+2) p { --tilt: 1.5deg; }
+      .step:hover p { transform: rotate(0deg) translateX(4px); }
+      .arrow-svg { width: 3.2rem; height: 3.2rem; color: var(--brand-red); transform: rotate(var(--r, 0deg)); transition: transform .16s steps(3); }
+      .step:hover .arrow-svg { transform: rotate(calc(var(--r, 0deg) + 20deg)) scale(1.12); }
+
+      .quiz-wrap { background: var(--paper); border-top: var(--rule) solid var(--brand-red); border-bottom: var(--rule-thin) solid var(--brand-red); padding: var(--gap); }
+      .quiz__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-bottom: var(--rule) solid var(--brand-red); padding-bottom: .8rem; margin-bottom: 1rem; }
+      .quiz__head .story__h { margin: 0; }
+      .quiz__form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+      .q { border: 0; display: grid; gap: .45rem; align-content: start; }
+      .q legend { font-size: 1.1rem; line-height: 1.15; padding: 0; margin-bottom: .5rem; }
+      .q label { display: block; cursor: pointer; }
+      .q label input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+      .q label span { display: block; padding: .4rem .55rem; border: var(--rule-thin) solid transparent; font-size: 1rem; line-height: 1.2; transition: background .08s steps(2), color .08s steps(2); }
+      .q label span b { font-weight: 400; }
+      .q label:hover span { border-color: var(--brand-red); }
+      .q label input:checked + span { background: var(--brand-red); color: var(--white); }
+      .q label input:focus-visible + span { outline: 4px solid var(--black); outline-offset: 2px; }
+      .key ul { margin: .4rem 0 .9rem; display: grid; gap: .1rem; }
+      .key p, .key li { font-size: 1rem; line-height: 1.25; }
+      .quiz__result { font-size: clamp(1.4rem, 2.6vw, 2.2rem) !important; line-height: 1 !important; text-transform: uppercase; min-height: 1em; }
+      .quiz__result:not(:empty) { background: var(--brand-red); color: var(--white); padding: .6rem .7rem; }
+      .credits { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: .6rem var(--gap); border-top: var(--rule-thin) solid var(--brand-red); }
+
+      @media (min-width: 900px) {
+        .story__top { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+        .story__top > * + * { border-top: 0; border-left: var(--rule-thin) solid var(--brand-red); }
+        .story__mid { grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr); border-top: var(--rule) solid var(--brand-red); }
+        .story__mid > * + * { border-top: 0; border-left: var(--rule-thin) solid var(--brand-red); }
+        .feature { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap); }
+        .feature__art { grid-column: 1 / -1; }
+        .feature__title, .lede { grid-column: 1; }
+        .body { grid-column: 2; grid-row: 2 / span 2; align-self: start; }
+        .feature__title { align-self: end; }
+        .quiz__form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .quiz__form .key { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--gap); }
+        .quiz__form .key p:first-child { grid-column: 1; }
+        .quiz__form .key ul { grid-column: 1; }
+        .quiz__result { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+      }
+      @media (max-width: 640px) {
+        .flow { grid-template-columns: minmax(0, 1fr); }
+      }
+
       /* ---------- classifieds ---------- */
       .classifieds { border-bottom: var(--rule) solid var(--brand-red); background: var(--paper); }
       .classifieds__grid { display: grid; grid-template-columns: 1fr; }
@@ -358,6 +474,7 @@ const burritos = [
         </a>
         <nav class="nav label" aria-label="Sections">
           <a href="#menu">Menu</a>
+          <a href="#story">Story</a>
           <a href="#find-us">Find Us</a>
           <a href="#order">Order</a>
         </nav>
@@ -432,6 +549,87 @@ const burritos = [
             </div>
           </aside>
         </div>
+      </section>
+
+      <section class="sheet story" id="story" aria-labelledby="story-title" style="margin-top:var(--page)">
+        <div class="section-head label"><span>Page 3</span><span>Burrito Bear Magazine</span></div>
+
+        <div class="story__top">
+          <div class="cover">
+            <p class="cover__issue">ISSUE N&ordm; 1</p>
+            <img class="cover__bear" src="/story/bear-reading.png" alt="A red illustrated bear in a cowboy hat reads a newspaper" width="552" height="584" loading="lazy" />
+            <h2 class="cover__title" id="story-title">
+              <span class="fit-wrap"><span class="fit" data-fit>BURRITO</span></span>
+              <span class="fit-wrap"><span class="fit" data-fit>BEAR</span></span>
+              <span class="fit-wrap"><span class="fit" data-fit>MAGAZINE</span></span>
+            </h2>
+          </div>
+
+          <article class="feature">
+            <div class="feature__art">
+              <img src="/story/colorado.png" alt="" width="638" height="496" loading="lazy" />
+              <span class="sticker" aria-hidden="true">LET&rsquo;S<br />START</span>
+            </div>
+            <h3 class="feature__title">THE PATH OF<br />THE CHILE (OF YOU)</h3>
+            <p class="lede">Go with us on this: you, brave customer, are holding yourself in your hand. For this journey, in mind, body, and spirit, you are a green chile pepper. How did you get here?</p>
+            <p class="body">It&rsquo;s a tale thousands of years long. Your family tree spiders out in many directions. You are the product of long journeys, the toil of calloused hands, iteration in the pursuit of bigger and better. You have weathered sun, heavy rain, and frost. You wouldn&rsquo;t have made it here, all the way to New York City, without risk and a lot of luck. It&rsquo;s very dramatic. Strap in&hellip;</p>
+          </article>
+        </div>
+
+        <div class="story__mid">
+          <article class="why">
+            <img class="why__art" src="/story/bears-forest.png" alt="" width="630" height="365" loading="lazy" />
+            <h3 class="story__h">WHY BEARS?</h3>
+            <p class="why__intro">Because bears are cute and bears love burritos. Here are some fun facts about them:</p>
+            <ul class="facts">
+              {facts.map((f) => (<li>{f}</li>))}
+            </ul>
+            <p class="bulletin label"><span>THERE ARE 7 BEARS HIDING IN THIS BULLETIN.</span> <span>Can you find them all?</span></p>
+          </article>
+
+          <article class="places">
+            <h3 class="story__h story__h--xl">PLACES TO EAT<br />YOUR BURRITO</h3>
+            <ol class="flow">
+              {places.map((pl) => (
+                <li class={pl.long ? "step step--long" : "step"}>
+                  <svg class="arrow-svg" style={`--r:${pl.r}deg`} viewBox="0 0 60 60" aria-hidden="true" focusable="false"><path d="M4 22h30V6l22 24-22 24V38H4z" fill="currentColor" /></svg>
+                  <p>{pl.t}</p>
+                </li>
+              ))}
+            </ol>
+          </article>
+        </div>
+
+        <div class="quiz-wrap">
+          <article class="quiz" aria-labelledby="quiz-title">
+            <header class="quiz__head">
+              <h3 class="story__h story__h--xl" id="quiz-title">WHAT KIND OF<br />BEAR ARE YOU?</h3>
+              <span class="sticker sticker--tilt">Answer fast!<br />And honest!</span>
+            </header>
+            <form class="quiz__form" id="bear-quiz" onsubmit="return false">
+              {quiz.map((qq, qi) => (
+                <fieldset class="q">
+                  <legend>{qq.q}</legend>
+                  {qq.a.map((ans, ai) => (
+                    <label>
+                      <input type="radio" name={`q${qi}`} value={"ABCD"[ai]} />
+                      <span><b>{"ABCD"[ai]})</b> {ans}</span>
+                    </label>
+                  ))}
+                </fieldset>
+              ))}
+              <div class="key">
+                <p><u>RESULTS KEY:</u> If you answered&hellip;</p>
+                <ul>
+                  {results.map((r, i) => (<li>Mostly {"ABCD"[i]} &mdash; {r}.</li>))}
+                </ul>
+                <p class="quiz__result" id="quiz-result" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </article>
+        </div>
+
+        <p class="credits label"><span>Written by C.C.</span><span>Designed by CM.SUPPLY</span></p>
       </section>
 
       <section class="sheet classifieds" id="find-us" aria-labelledby="class-title" style="margin-top:var(--page)">
@@ -511,6 +709,25 @@ const burritos = [
             entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
           }, { threshold: 0.12 });
           els.forEach(function (e) { io.observe(e); });
+        }
+
+
+        // "What kind of bear are you?" — tally answers, reveal the result.
+        var form = document.getElementById("bear-quiz");
+        if (form) {
+          var names = { A: "Black Bear", B: "Grizzly", C: "Polar Bear", D: "You are not a bear" };
+          var out = document.getElementById("quiz-result");
+          form.addEventListener("change", function () {
+            var counts = { A: 0, B: 0, C: 0, D: 0 }, n = 0;
+            ["q0", "q1", "q2"].forEach(function (q) {
+              var c = form.querySelector('input[name="' + q + '"]:checked');
+              if (c) { counts[c.value]++; n++; }
+            });
+            if (n < 3) { out.textContent = ""; return; }
+            var best = "A";
+            ["B", "C", "D"].forEach(function (k) { if (counts[k] > counts[best]) best = k; });
+            out.textContent = "Mostly " + best + " \u2014 " + names[best] + ".";
+          });
         }
 
         // Respect reduced motion for the video.
