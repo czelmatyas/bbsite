@@ -279,6 +279,26 @@ const merch = [
         
       }
       @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rise{opacity:1;transform:none;transition:none}.btn,.board{transition:none}}
+      /* tablet & mobile: logo left, hamburger right */
+      .burger{display:none}
+      @media (max-width:1199px){
+        header.top{grid-template-columns:1fr auto;grid-template-areas:none;justify-items:stretch;padding:10px var(--m);row-gap:0}
+        header.top .dateline{display:none}
+        header.top .logo{order:0;grid-column:1;justify-self:start}
+        header.top .logo img{width:clamp(64px,9vw,88px);margin:0}
+        nav.nav{grid-column:1/-1;justify-content:center}
+        .js .burger{display:inline-flex;grid-column:2;grid-row:1;justify-self:end;align-self:center;flex-direction:column;justify-content:center;gap:6px;width:48px;height:48px;padding:0 10px;border:0;background:none;cursor:pointer;border-radius:8px}
+        .burger i{display:block;height:3px;border-radius:999px;background:var(--red);transition:transform .25s ease-out,opacity .2s}
+        .burger:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+        header.top.open .burger i:nth-child(1){transform:translateY(9px) rotate(45deg)}
+        header.top.open .burger i:nth-child(2){opacity:0}
+        header.top.open .burger i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+        .js nav.nav{display:none;position:absolute;left:0;right:0;top:100%;z-index:49;flex-direction:column;align-items:stretch;gap:0;padding:8px var(--m) 22px;background:inherit;border-radius:0 0 clamp(28px,4vw,56px) clamp(28px,4vw,56px)}
+        .js header.top.open nav.nav{display:flex}
+        .js nav.nav a{font-size:20px;padding:16px 0;--nx:0px;text-align:left;border-radius:0}
+        .js nav.nav a:not(.order)::after{bottom:10px;left:0;right:auto;width:3.2em}
+        .js nav.nav a.order{margin-top:10px;text-align:center;border-radius:8px;padding:16px}
+      }
     </style>
   </head>
   <body>
@@ -289,7 +309,8 @@ const merch = [
               <header class="top">
           <p class="dateline" id="dateline">New York, NY</p>
           <a class="logo" href="#top" aria-label="BurritoBear — home"><img src="/bb-logo-s.svg" alt="BurritoBear" width="112" height="112" /></a>
-          <nav class="nav" aria-label="Primary">
+          <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><i></i><i></i><i></i></button>
+          <nav class="nav" id="site-nav" aria-label="Primary">
             <a href="#about">About</a><a href="#menu">Menu</a><a href="#catering">Catering</a><a href="#merch">Merch</a>
             <a class="order" href={ORDER_URL}>Order</a>
           </nav>
@@ -462,6 +483,15 @@ const merch = [
         if(document.fonts&&document.fonts.ready)document.fonts.ready.then(reveal);
         reveal();
 
+        (function(){
+          var hd=document.querySelector('header.top'),bt=document.querySelector('.burger');
+          if(!hd||!bt)return;
+          function set(o){hd.classList.toggle('open',o);bt.setAttribute('aria-expanded',o?'true':'false');}
+          bt.addEventListener('click',function(){set(!hd.classList.contains('open'));});
+          hd.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+          addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+          addEventListener('resize',function(){if(innerWidth>1199)set(false);});
+        })();
         /* glass stickers: pointer + scroll parallax */
         (function(){
           var hero=document.querySelector('.hero'),gs=[].slice.call(document.querySelectorAll('.gs'));
