@@ -74,9 +74,13 @@ const merch = [
       .rule2::before,.dbl::before{top:0}.rule2::after,.dbl::after{bottom:0}
       .vline::before{content:"";position:absolute;top:0;bottom:0;width:4px;background:var(--red);border-radius:999px}
       /* ticker */
-      .ticker{position:relative;z-index:60;display:flex;justify-content:space-between;gap:12px;background:var(--red);color:#fff;padding:0 var(--m);height:28px;align-items:center;font:800 11px/1 var(--font-label);letter-spacing:.08em;text-transform:uppercase}
-      .ticker a{text-decoration:none}.ticker a:hover{text-decoration:underline}
-      @media (max-width:640px){.ticker span:nth-child(2){display:none}}
+      .ticker{position:relative;z-index:60;display:flex;overflow:hidden;background:var(--red);color:#fff;height:28px;align-items:center;font:700 12px/1 var(--font-head);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+      .ticker .tk{display:flex;flex:none;min-width:100vw;justify-content:space-around;align-items:center;animation:tick 36s linear infinite}
+      .ticker .tk>*{padding-right:28px}.ticker .tk>*::after{content:"\2022";padding-left:28px}
+      .ticker:hover .tk{animation-play-state:paused}
+      .ticker a{color:inherit;text-decoration:none}.ticker a:hover{text-decoration:underline}
+      @keyframes tick{to{transform:translateX(-100%)}}
+      @media (prefers-reduced-motion:reduce){.ticker{justify-content:center}.ticker .tk{animation:none}.ticker .tk[aria-hidden]{display:none}}
       /* header */
       header.top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding:14px var(--m);position:sticky;top:0;z-index:50;background:var(--white);border-bottom:4px solid var(--red)}
       section[id]{scroll-margin-top:110px}
@@ -228,7 +232,7 @@ const merch = [
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rnd" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="4"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -9"/></filter></svg>
     <a class="skip" href="#menu">Skip to menu</a>
-    <div class="ticker"><span>Open Now</span><span>380 Broome St, New York</span><a href={ORDER_URL}>Order Pickup Online</a></div>
+    <div class="ticker"><div class="tk"><span>Open Now</span><span>380 Broome St, New York</span><a href={ORDER_URL}>Order Pickup Online</a><span>Hours: 8am-4pm M-F, 9am-4pm S-S</span></div><div class="tk" aria-hidden="true"><span>Open Now</span><span>380 Broome St, New York</span><a href={ORDER_URL} tabindex="-1">Order Pickup Online</a><span>Hours: 8am-4pm M-F, 9am-4pm S-S</span></div></div>
     <div class="sheet" id="sheet">
               <header class="top">
           <p class="dateline" id="dateline">New York, NY</p>
