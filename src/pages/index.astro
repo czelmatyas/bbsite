@@ -409,7 +409,7 @@ const merch = [
           function dims(){W=hang.clientWidth;P=sign.offsetTop;sign.style.transformOrigin=(W/2)+'px '+(-P)+'px';}
           function draw(){
             var d=W*0.23,cs=Math.cos(th),sn=Math.sin(th),ax=W/2,ay=0;
-            function pt(dx){return[ax+dx*cs-P*sn,ay+dx*sn+P*cs];}
+            function pt(dx){var Q=P+5;return[ax+dx*cs-Q*sn,ay+dx*sn+Q*cs];}
             var A=pt(-d),B=pt(d),k=Math.max(-1,Math.min(1,v))*P*0.22;
             function path(el,q){var mx=(ax+q[0])/2,my=(ay+q[1])/2;el.setAttribute('d','M'+ax+' '+ay+' Q'+(mx+k)+' '+(my+Math.abs(k)*.4)+' '+q[0]+' '+q[1]);}
             path(c1,A);path(c2,B);
