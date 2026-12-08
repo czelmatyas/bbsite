@@ -132,13 +132,23 @@ const merch = [
       .forest{width:100%;height:auto}
       .rowb{display:grid;grid-template-columns:minmax(0,36fr) minmax(0,47fr);justify-content:space-between;gap:clamp(20px,4vw,60px);align-items:stretch;margin-top:clamp(24px,4vw,56px)}
       .colorado{width:100%;height:auto;align-self:center}
-      .factcard{background:var(--white);border-radius:32px;padding:clamp(22px,3vw,44px);min-height:clamp(240px,28vw,406px);display:flex;flex-direction:column;justify-content:center;gap:24px;position:relative}
-      .factcard ol{list-style:none}.factcard li{font:700 clamp(17px,1.95vw,28px)/1.58 var(--font-body)}
-      .js .factcard li{display:none}.js .factcard li.on{display:block;animation:fin .5s ease}
-      @keyframes fin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-      .factcard li+li{margin-top:16px}.js .factcard li+li{margin-top:0}
-      .dots{display:none;gap:8px;position:absolute;left:clamp(22px,3vw,44px);bottom:clamp(16px,2vw,28px)}.js .dots{display:flex}
-      .dots button{width:12px;height:12px;border-radius:50%;border:2px solid var(--red);background:transparent;cursor:pointer;padding:0}.dots button.on{background:var(--red)}
+      .factcard{position:relative;min-height:clamp(240px,28vw,406px);list-style:none}
+      .factcard ol{list-style:none;display:grid;gap:16px}
+      .fc{background:var(--white);border-radius:32px;padding:clamp(22px,3vw,44px);display:flex;align-items:center;font:700 clamp(17px,1.95vw,28px)/1.58 var(--font-body)}
+      .js .factcard ol{display:block;position:absolute;inset:0}
+      .js .fc{position:absolute;inset:0;opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+      .js .fc.on{opacity:1;z-index:3;transform:none}
+      .js .fc.on.pop{animation:pop .5s cubic-bezier(.2,.9,.25,1.15)}
+      .js .fc.b1{opacity:1;z-index:2;transform:rotate(-3deg) translate(-10px,8px)}
+      .js .fc.b2{opacity:1;z-index:1;transform:rotate(2.5deg) translate(9px,14px)}
+      @keyframes pop{from{opacity:0;transform:translateY(40px) rotate(5deg) scale(.92)}to{opacity:1;transform:none}}
+      .js .factcard{cursor:pointer}
+      @media (hover:hover){.js .factcard{cursor:none}}
+      .stk{position:absolute;z-index:5;left:0;top:0;pointer-events:none;opacity:0;transform:translate(-50%,-50%) rotate(-12deg) scale(.6);transition:opacity .2s,transform .25s cubic-bezier(.2,.9,.25,1.3);width:130px;height:78px;border-radius:50%;background:var(--red);color:#fff;display:none;place-items:center;text-align:center;font:700 19px/1.05 var(--font-head);text-transform:uppercase}
+      .stk::before{content:"";position:absolute;inset:-9px -12px;border:2px dashed var(--red);border-radius:50%;transform:rotate(6deg)}
+      .js .stk{display:grid}
+      .factcard.hov .stk,.factcard:focus-visible .stk{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(1)}
+      @media (hover:none){.stk{left:auto;top:auto;right:22px;bottom:18px;opacity:1;transform:rotate(-10deg) scale(.85)}.factcard .stk{transform:rotate(-10deg) scale(.85)}}
       .quote{padding:clamp(40px,6vw,90px) 0 0}
       .quote blockquote{font:700 clamp(30px,4.5vw,64px)/1.12 var(--font-head);text-align:center;padding:clamp(28px,4.2vw,64px) 0;max-width:20em;margin:0 auto;text-wrap:balance}
       .places h3{font:700 clamp(32px,4.4vw,64px)/1 var(--font-head);text-transform:uppercase;margin:clamp(28px,4vw,56px) 0 clamp(24px,4vw,56px)}
@@ -188,7 +198,7 @@ const merch = [
         .bear{margin-top:8px}.bear video{width:44vw}
         .feat{grid-template-columns:1fr}.feat .vr{display:none}.feat article+article{margin-top:28px;padding-top:28px;border-top:1px solid var(--red)}
         .lists{grid-template-columns:1fr}
-        .intro{grid-template-columns:1fr}.rowb{grid-template-columns:1fr}.factcard{padding-bottom:56px}
+        .intro{grid-template-columns:1fr}.rowb{grid-template-columns:1fr}
         .pl{grid-template-columns:repeat(2,minmax(0,1fr))}
         .cols{grid-template-columns:1fr}.cols>div{padding:24px 0!important}.cols>div+div{border-left:0;border-top:1px solid var(--red)}
         .mgrid{grid-template-columns:1fr}
@@ -275,13 +285,11 @@ const merch = [
         </div>
         <div class="rowb">
           <img class="colorado" src="/v2/colorado.png" alt="Welcome to Colorful Colorado sign" loading="lazy" />
-          <div class="factcard" id="factcard" aria-live="polite">
-            <ol>
-              {facts.map((f, i) => <li class={i === 0 ? "on" : ""}>{f}</li>)}
+          <div class="factcard" id="factcard" role="button" tabindex="0" aria-label="Next fact" aria-describedby="factlive">
+            <ol id="factlive" aria-live="polite">
+              {facts.map((f, i) => <li class={i === 0 ? "fc on" : "fc"}>{f}</li>)}
             </ol>
-            <div class="dots">
-              {facts.map((_, i) => <button type="button" aria-label={`Fact ${i + 1} of ${facts.length}`} class={i === 0 ? "on" : ""} data-i={i}></button>)}
-            </div>
+            <span class="stk" id="stk" aria-hidden="true">Next<br />fact</span>
           </div>
         </div>
         <div class="quote">
@@ -409,11 +417,15 @@ const merch = [
           sign.addEventListener('pointerup',function(){dragging=false;sign.style.cursor='';go();});
           addEventListener('load',function(){dims();draw();});
         })();
-        (function(){var c=document.getElementById('factcard');if(!c)return;var li=c.querySelectorAll('li'),ds=c.querySelectorAll('.dots button'),n=0,t,hold=false;
-          function show(i){n=(i+li.length)%li.length;li.forEach(function(e,k){e.classList.toggle('on',k===n)});ds.forEach(function(e,k){e.classList.toggle('on',k===n)});}
-          ds.forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.i);});});
-          c.addEventListener('mouseenter',function(){hold=true});c.addEventListener('mouseleave',function(){hold=false});c.addEventListener('focusin',function(){hold=true});c.addEventListener('focusout',function(){hold=false});
-          if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(function(){if(!hold)show(n+1)},7000);})();
+        (function(){var c=document.getElementById('factcard');if(!c)return;var li=c.querySelectorAll('.fc'),st=document.getElementById('stk'),n=0,N=li.length;
+          function paint(pop){li.forEach(function(e,k){var d=(n-k+N)%N;e.classList.remove('on','b1','b2','pop');if(d===0){e.classList.add('on');if(pop)e.classList.add('pop');}else if(d===1)e.classList.add('b1');else if(d===2)e.classList.add('b2');});}
+          function next(){n=(n+1)%N;paint(true);}
+          c.addEventListener('click',next);
+          c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();next();}});
+          c.addEventListener('mouseenter',function(){c.classList.add('hov')});
+          c.addEventListener('mouseleave',function(){c.classList.remove('hov')});
+          c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();st.style.left=(e.clientX-r.left)+'px';st.style.top=(e.clientY-r.top)+'px';});
+          paint(false);})();
         var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15}):null;
         document.querySelectorAll('.rise').forEach(function(el){io?io.observe(el):el.classList.add('in');});
       })();
