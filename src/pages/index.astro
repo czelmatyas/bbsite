@@ -167,10 +167,10 @@ const merch = [
       @keyframes pop{from{opacity:0;transform:translateY(36px) scale(.96)}to{opacity:1;transform:none}}
       .js .factcard{cursor:pointer}
       @media (hover:hover){.js .factcard{cursor:none}}
-      .stk{position:absolute;z-index:5;left:0;top:0;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .18s,transform .22s cubic-bezier(.2,.9,.25,1.2);display:none;width:clamp(110px,10.4vw,150px)}.stk img{display:block;width:100%;height:auto}
-      .js .stk{display:block}
-      .factcard.hov .stk,.factcard:focus-visible .stk{opacity:1;transform:translate(-50%,-50%) scale(1)}
-      @media (hover:none){.stk{left:auto;top:auto;right:12px;bottom:12px;opacity:1;transform:none}.factcard .stk{transform:none}}
+      .stk{position:absolute;z-index:5;left:0;top:0;pointer-events:none;opacity:0;transform:translate(-50%,-50%) rotate(-9deg) scale(.85);transition:opacity .18s,transform .22s cubic-bezier(.2,.9,.25,1.2);display:none;width:clamp(118px,10.4vw,150px);aspect-ratio:1.9/1;border:3px solid var(--red);border-radius:50%;background:var(--paper);color:var(--red);font:900 clamp(19px,1.9vw,26px)/.88 var(--font-label);letter-spacing:-.01em;text-transform:uppercase;text-align:center;place-items:center}
+      .js .stk{display:grid}
+      .factcard.hov .stk,.factcard:focus-visible .stk{opacity:1;transform:translate(-50%,-50%) rotate(-9deg) scale(1)}
+      @media (hover:none){.stk{left:auto;top:auto;right:12px;bottom:12px;opacity:1;transform:rotate(-9deg)}.factcard .stk{transform:rotate(-9deg)}}
       /* about: newspaper grid */
       .about .kick{display:flex;justify-content:space-between;font:800 12px/1 var(--font-label);letter-spacing:.14em;text-transform:uppercase;padding:14px 0 18px}
       .about h2.big{font-size:14.2vw;white-space:nowrap;text-align:center;margin:0 calc(var(--m) * -1);line-height:.84;padding:.04em 0 .1em}
@@ -335,7 +335,7 @@ const merch = [
               <ol id="factlive" aria-live="polite">
                 {facts.map((f, i) => <li class={i === 0 ? "fc on" : "fc"}>{f}</li>)}
               </ol>
-              <span class="stk" id="stk" aria-hidden="true"><img src="/v2/next-fact.png" alt="" width="1943" height="968" /></span>
+              <span class="stk" id="stk" aria-hidden="true">Next<br />Fact</span>
             </div>
           </div>
         </div>
