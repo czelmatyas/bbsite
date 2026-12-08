@@ -1,4 +1,20 @@
 ---
+// BurritoBear — one-page "newspaper" edition.
+// Every string/link from the previous page is preserved verbatim:
+//   OPEN NOW · 380 BROOME ST · HOURS: 8am-4pm M-F, 9am-4pm S-S
+//   Order Pickup (Toast) · Contact Us (mailto) · Insta · TikTok
+// Added from the Figma menu mock-up: the menu items + prices.
+const ORDER_URL = "https://order.toasttab.com/online/burrito-bear-380-broome-street";
+const INSTA_URL = "https://www.instagram.com/burritobearnyc";
+const TIKTOK_URL = "https://www.tiktok.com/@burritobearnyc";
+const MAIL_URL = "mailto:hello@burritobear.com";
+
+const tagline = ["all day breakfast burritos", "COLORADO green chile", "coffee", "SODA"];
+const drinks = ["Drip Coffee", "Unsweetened Iced Tea", "Limeade", "Jarritos"];
+const burritos = [
+  { name: ["BREAKFAST", "BURRITO"], price: "8", copy: "Chicken or pork, smothered in green chili and topped with cheese and tomatoes", kcal: "390 kcal" },
+  { name: ["SMOTHERED", "BURRITO"], price: "8", copy: "Chicken or pork, smothered in green chili and topped with cheese and tomatoes", kcal: "390 kcal" },
+];
 ---
 
 <!doctype html>
@@ -10,8 +26,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content="BurritoBear — OPEN NOW. HOURS: 8am-4pm M-F, 9am-4pm S-S" />
+    <meta name="theme-color" content="#ed1c24" />
     <title>Open Now | BurritoBear</title>
-    <style>
+    <link rel="preload" as="image" href="/bb-logo-s.svg" />
+    <style is:global>
       @font-face {
         font-family: "BurritoBear Rounded";
         src: url("https://framerusercontent.com/assets/fHsWfHwTENWdcAAAmGRGXFRi8q0.woff2") format("woff2");
@@ -21,141 +39,483 @@
       }
 
       :root {
+        /* Brand: red ink on white stock. Black appears only as the "night ink" in ticker / CTA / footer. */
         --brand-red: #ed1c24;
+        --white: #ffffff;
+        --paper: #f2f2f2;
+        --black: #000000;
+        --rule: 3px;
+        --rule-thin: 1.5px;
+        --gap: clamp(14px, 2vw, 28px);
+        --page: clamp(10px, 1.6vw, 22px);
+        --font: "BurritoBear Rounded", "Arial Rounded MT Bold", Arial, sans-serif;
       }
 
-      *, *::before, *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-      html, body {
-        height: 100%;
-      }
+      html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 
       body {
-        background: #fff;
+        background: var(--white);
         color: var(--brand-red);
-        font-family: "BurritoBear Rounded", "Arial Rounded MT Bold", Arial, sans-serif;
+        font-family: var(--font);
         font-weight: 400;
+        font-synthesis: none;
         font-kerning: normal;
         letter-spacing: normal;
+        line-height: 1.2;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
-        display: flex;
-        flex-direction: column;
         min-height: 100vh;
         min-height: 100svh;
+        overflow-x: hidden;
       }
 
-      main {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 2rem 1.5rem;
-        gap: clamp(1.5rem, 4vw, 3rem);
+      h1, h2, h3 { font-weight: 400; }
+      .nb { white-space: nowrap; }
+      a { color: inherit; }
+      ul { list-style: none; }
+      img, video, svg { display: block; max-width: 100%; }
+
+      :focus-visible { outline: 4px solid var(--black); outline-offset: 3px; }
+      ::selection { background: var(--brand-red); color: var(--white); }
+
+      .sr-only {
+        position: absolute; width: 1px; height: 1px; overflow: hidden;
+        clip: rect(0 0 0 0); white-space: nowrap;
+      }
+      .skip {
+        position: absolute; left: var(--page); top: -100px; z-index: 100;
+        background: var(--black); color: var(--white); padding: .75rem 1rem;
+        text-transform: uppercase; text-decoration: none;
+      }
+      .skip:focus { top: var(--page); }
+
+      /* ---------- shared print furniture ---------- */
+      .label {
+        font-size: .75rem; text-transform: uppercase; letter-spacing: .09em; line-height: 1.25;
+      }
+      .rule-double { border-top: var(--rule) solid currentColor; border-bottom: var(--rule-thin) solid currentColor; height: 8px; }
+      .sheet {
+        margin: 0 var(--page);
+        border-left: var(--rule) solid var(--brand-red);
+        border-right: var(--rule) solid var(--brand-red);
+      }
+      .section-head {
+        display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+        padding: .55rem var(--gap);
+        border-top: var(--rule) solid var(--brand-red);
+        border-bottom: var(--rule-thin) solid var(--brand-red);
       }
 
-      .brand-logo {
-        display: block;
-        width: clamp(220px, 40vw, 340px);
-        max-width: 100%;
-        height: auto;
+      /* ---------- ticker ---------- */
+      .ticker {
+        background: var(--brand-red); color: var(--white);
+        overflow: hidden; white-space: nowrap;
+        border-bottom: var(--rule) solid var(--black);
+        font-size: .8125rem; text-transform: uppercase; letter-spacing: .06em;
       }
+      .ticker__track { display: inline-flex; animation: ticker 38s linear infinite; padding: .5rem 0; }
+      .ticker__track span { padding-right: 2.2rem; }
+      .ticker:hover .ticker__track { animation-play-state: paused; }
+      @keyframes ticker { to { transform: translateX(-50%); } }
 
+      /* ---------- masthead ---------- */
+      .masthead { padding-top: var(--page); }
+      .masthead__bar {
+        display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--gap);
+        padding: 0 var(--gap) .9rem;
+        margin: 0 var(--page);
+        border-left: var(--rule) solid var(--brand-red);
+        border-right: var(--rule) solid var(--brand-red);
+        padding-top: .9rem;
+      }
+      .masthead__dateline { display: grid; gap: .2rem; }
+      .masthead__dateline strong { font-weight: 400; font-size: 1.05rem; }
+      .brand-logo { width: clamp(88px, 11vw, 140px); height: auto; }
+      .brand-logo-link { display: block; justify-self: center; }
+      .nav { justify-self: end; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .25rem 1.25rem; }
+      .nav a { text-decoration: none; position: relative; }
+      .nav a::after {
+        content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: var(--rule-thin);
+        background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .18s steps(4);
+      }
+      .nav a:hover::after, .nav a:focus-visible::after { transform: scaleX(1); }
+
+      /* ---------- front page ---------- */
+      .front { border-bottom: var(--rule) solid var(--brand-red); }
       .opening-announcement {
-        width: 100%;
-        max-width: 860px;
-        font-size: clamp(2.75rem, 5.5vw, 3.75rem);
-        font-weight: inherit;
-        line-height: 1.15;
-        color: var(--brand-red);
-        text-align: center;
-        text-wrap: balance;
+        font-size: inherit; font-weight: inherit; line-height: 1;
+        padding: 0 var(--gap);
+      }
+      .fit-wrap { display: block; overflow: hidden; }
+      .fit {
+        display: inline-block; white-space: nowrap; text-transform: uppercase;
+        font-size: 18vw; line-height: .86; letter-spacing: -.02em;
+        padding-top: .08em;
+        transform-origin: left center;
+        transition: color .12s steps(2);
+      }
+      .fit:hover, .fit:focus-visible {
+        color: transparent; -webkit-text-stroke: 2px var(--brand-red);
       }
 
       .opening-details {
-        display: block;
-        margin-top: 0.75em;
-        font-size: 0.6em;
-        line-height: 1.4;
+        display: grid; grid-template-columns: 1fr; gap: .15rem;
+        margin: .4rem calc(var(--gap) * -1) 0;
+        padding: .75rem var(--gap);
+        border-top: var(--rule) solid var(--brand-red);
+        font-size: clamp(1.4rem, 3.4vw, 2.6rem); line-height: 1.12;
+      }
+      @media (min-width: 760px) {
+        .opening-details { grid-template-columns: auto 1fr; column-gap: 2.5rem; align-items: baseline; }
+        .opening-details .opening-details__hours { text-align: right; }
       }
 
-      footer {
-        text-align: center;
-        padding: 2rem 1.5rem 3rem;
+      .front__grid {
+        display: grid; grid-template-columns: 1fr;
+        border-top: var(--rule-thin) solid var(--brand-red);
+      }
+      .front__cell { padding: var(--gap); }
+      .front__cell + .front__cell { border-top: var(--rule-thin) solid var(--brand-red); }
+      @media (min-width: 900px) {
+        .front__grid { grid-template-columns: 5fr 4fr 3fr; }
+        .front__cell + .front__cell { border-top: 0; border-left: var(--rule-thin) solid var(--brand-red); }
       }
 
+      figure.bear { display: grid; gap: .6rem; }
+      .bear__frame {
+        position: relative; background: var(--white);
+        border: var(--rule) solid var(--brand-red);
+        aspect-ratio: 16 / 9; overflow: hidden;
+      }
+      .bear__frame video, .bear__frame img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+      .bear__frame video { position: absolute; inset: 0; }
+      figure.bear figcaption { display: flex; justify-content: space-between; gap: 1rem; }
+
+      .tagline { display: grid; gap: .6rem; align-content: start; }
+      .tagline ul { border-top: var(--rule) solid var(--brand-red); }
+      .tagline li {
+        font-size: clamp(1.6rem, 2.9vw, 2.5rem); line-height: 1; text-transform: uppercase;
+        padding: .55rem 0 .5rem; border-bottom: var(--rule-thin) solid var(--brand-red);
+        display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+        transition: background .1s steps(2), color .1s steps(2), padding .1s steps(2);
+      }
+      .tagline li:hover { background: var(--brand-red); color: var(--white); padding-left: .6rem; padding-right: .6rem; }
+      .tagline li i { font-style: normal; font-size: .75rem; letter-spacing: .08em; opacity: .9; }
+
+      .order-block { display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; }
+      .order-block p.big { font-size: clamp(1.5rem, 2.4vw, 2.1rem); line-height: 1.05; text-transform: uppercase; }
+
+      /* ---------- buttons ---------- */
       .contact-btn {
-        display: inline-block;
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        color: #fff;
-        background: var(--brand-red);
-        text-decoration: none;
-        padding: 0.85rem 2.5rem;
-        border-radius: 100px;
-        transition: transform 0.15s ease;
+        display: inline-block; font-family: inherit; font-size: .875rem; text-transform: uppercase; letter-spacing: .06em;
+        color: var(--white); background: var(--brand-red); text-decoration: none; text-align: center;
+        padding: 1rem 2rem; border: var(--rule) solid var(--brand-red); border-radius: 0; cursor: pointer;
+        box-shadow: 0 0 0 0 var(--black);
+        transition: transform .1s steps(2), box-shadow .1s steps(2), background .1s steps(2), color .1s steps(2);
+      }
+      .contact-btn:hover, .contact-btn:focus-visible {
+        background: var(--white); color: var(--brand-red);
+        transform: translate(-5px, -5px); box-shadow: 5px 5px 0 0 var(--brand-red);
+      }
+      .contact-btn:active { transform: translate(0, 0); box-shadow: 0 0 0 0 var(--black); background: var(--black); color: var(--white); border-color: var(--black); }
+      .order-btn { font-size: clamp(1.1rem, 1.7vw, 1.5rem); padding: 1.3rem 1.5rem; display: block; }
+      .order-btn .arrow { display: inline-block; transition: transform .12s steps(3); }
+      .order-btn:hover .arrow { transform: translateX(8px); }
+
+      /* ---------- menu ---------- */
+      .menu { border-bottom: var(--rule) solid var(--brand-red); }
+      .menu__title {
+        font-size: clamp(3.4rem, 14vw, 13rem); line-height: .82; text-transform: uppercase; letter-spacing: -.02em;
+        padding: 1.4rem var(--gap) .6rem; display: block;
+      }
+      .menu__cols { display: grid; grid-template-columns: 1fr; border-top: var(--rule) solid var(--brand-red); }
+      .item { padding: var(--gap); display: grid; gap: 1rem; justify-items: start; align-content: start; min-width: 0; container-type: inline-size; }
+      .item + .item { border-top: var(--rule-thin) solid var(--brand-red); }
+      .item__name {
+        font-size: clamp(2.4rem, 13.5cqw, 7.5rem); line-height: .8; text-transform: uppercase; letter-spacing: -.02em;
+        transition: transform .14s steps(3);
+      }
+      .item__name span { display: block; }
+      .item:hover .item__name { transform: translateX(10px) skewX(-3deg); }
+      .item__row { display: flex; align-items: center; gap: .75rem; width: 100%; }
+      .item__row::before, .item__row::after { content: ""; flex: 1; height: var(--rule); background: var(--brand-red); }
+      .item__row::before { max-width: 5rem; }
+      .price { display: inline-flex; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1; }
+      .price b, .price i { font-weight: 400; font-style: normal; padding: .35rem .5rem .3rem; }
+      .price b { background: var(--brand-red); color: var(--white); border: var(--rule) solid var(--brand-red); }
+      .price i { border: var(--rule) solid var(--brand-red); border-left: 0; }
+      .item__copy { font-size: clamp(1rem, 1.5vw, 1.2rem); max-width: 26ch; line-height: 1.15; }
+      .item__kcal { font-size: .8125rem; text-transform: uppercase; letter-spacing: .08em; border: var(--rule-thin) solid var(--brand-red); padding: .2rem .45rem; }
+
+      .side { min-width: 0; padding: var(--gap); display: grid; gap: var(--gap); align-content: start; }
+      .side h3 { font-weight: 400; font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: .9; text-transform: uppercase; letter-spacing: -.01em; }
+      .side__pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+      .side__pair > div + div { border-left: var(--rule) solid var(--brand-red); padding-left: var(--gap); }
+      .side__pair p { font-size: 1rem; line-height: 1.25; }
+      .side__pair p.p { margin-top: .2rem; }
+
+      .drinks { border: var(--rule) solid var(--brand-red); outline: var(--rule-thin) solid var(--brand-red); outline-offset: 5px; padding: 1rem 1.1rem 1.1rem; margin: 6px; }
+      .drinks h3 { text-align: center; font-size: clamp(2.4rem, 4.6vw, 4rem); margin-bottom: .7rem; }
+      .drinks li { display: flex; align-items: baseline; gap: .7rem; padding: .12rem 0; font-size: 1rem; }
+      .drinks li::after { content: attr(data-price); order: 3; }
+      .drinks li span { order: 1; }
+      .drinks li hr { order: 2; flex: 1; border: 0; border-top: var(--rule-thin) solid var(--brand-red); transform: translateY(-.25em); }
+      .drinks li:hover { background: var(--brand-red); color: var(--white); }
+      .drinks li:hover hr { border-color: var(--white); }
+
+      @media (min-width: 900px) {
+        .menu__cols { grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 3.6fr); }
+        .item + .item { border-top: 0; border-left: var(--rule-thin) solid var(--brand-red); }
+        .side { border-left: var(--rule) solid var(--brand-red); }
       }
 
-      .contact-btn:hover {
-        transform: translateY(-1px);
+      /* ---------- classifieds ---------- */
+      .classifieds { border-bottom: var(--rule) solid var(--brand-red); background: var(--paper); }
+      .classifieds__grid { display: grid; grid-template-columns: 1fr; }
+      .ad { padding: var(--gap); border-top: var(--rule-thin) solid var(--brand-red); display: grid; gap: .8rem; align-content: start; }
+      .ad:first-child { border-top: 0; }
+      .ad h2 { font-weight: 400; font-size: clamp(2.4rem, 5vw, 4.5rem); line-height: .86; text-transform: uppercase; letter-spacing: -.015em; }
+      .ad address { font-style: normal; font-size: clamp(1.5rem, 2.6vw, 2.3rem); line-height: 1.05; text-transform: uppercase; }
+      .ad dl { display: grid; grid-template-columns: auto 1fr; gap: 0 1rem; font-size: clamp(1.2rem, 2vw, 1.7rem); text-transform: none; }
+      .ad dt, .ad dd { padding: .5rem 0; border-top: var(--rule-thin) solid var(--brand-red); }
+      .ad dd { text-align: right; }
+      .ad .stamp {
+        justify-self: start; border: var(--rule) solid var(--brand-red); padding: .35rem .7rem; text-transform: uppercase;
+        transform: rotate(-3deg); letter-spacing: .08em; font-size: .9rem;
+      }
+      @media (min-width: 900px) {
+        .classifieds__grid { grid-template-columns: 1fr 1fr 1fr; }
+        .ad { border-top: 0; border-left: var(--rule-thin) solid var(--brand-red); }
+        .ad:first-child { border-left: 0; }
       }
 
-      .contact-btn:active {
-        transform: translateY(0);
-      }
+      /* ---------- call to action ---------- */
+      .cta { background: var(--black); color: var(--white); border-bottom: var(--rule) solid var(--brand-red); }
+      .cta a.cta__link { display: block; text-decoration: none; padding: clamp(1rem, 3vw, 2.4rem) var(--gap) clamp(.6rem, 2vw, 1.6rem); }
+      .cta .fit { color: var(--white); }
+      .cta a.cta__link:hover .fit, .cta a.cta__link:focus-visible .fit { color: var(--brand-red); -webkit-text-stroke: 0; }
+      .cta a.cta__link:hover { background: var(--white); }
+      .cta a.cta__link:hover .fit { color: var(--brand-red); }
+      .cta__meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1.5rem; padding: .7rem var(--gap); border-top: var(--rule-thin) solid var(--white); }
+      .cta a.cta__link:focus-visible { outline-color: var(--brand-red); outline-offset: -6px; }
 
-      .order-btn {
-        font-size: 1rem;
-        padding: 1.1rem 3.25rem;
-      }
-
-      @media (min-width: 768px) {
-        footer {
-          padding-bottom: 4rem;
-        }
-      }
-
+      /* ---------- footer ---------- */
+      footer.colophon { text-align: center; padding: 1.5rem var(--gap) 3rem; }
+      footer .rule-double { margin-bottom: 1.5rem; }
       .social-links {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 0.5rem;
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        color: var(--brand-red);
+        display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem 1rem;
+        font-size: clamp(1rem, 2.2vw, 1.5rem); text-transform: uppercase; color: var(--brand-red);
+      }
+      .social-links a { color: inherit; text-decoration: none; padding: .15rem .1rem; }
+      .social-links a:hover { background: var(--brand-red); color: var(--white); }
+      .colophon__small { margin-top: 1.2rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+      /* ---------- motion (JS-enhanced; content is visible without it) ---------- */
+      .js .reveal { clip-path: inset(0 0 100% 0); transition: clip-path .7s cubic-bezier(.7, 0, .2, 1); }
+      .js .reveal.in { clip-path: inset(0 0 0 0); }
+      .js .rise { opacity: 0; transform: translateY(14px); transition: opacity .35s steps(5), transform .35s steps(5); }
+      .js .rise.in { opacity: 1; transform: none; }
+
+      @media (max-width: 640px) {
+        .masthead__bar { grid-template-columns: 1fr auto; }
+        .masthead__dateline { grid-column: 1 / -1; grid-row: 2; padding-top: .3rem; border-top: var(--rule-thin) solid var(--brand-red); margin-top: .5rem; }
+        .nav { grid-column: 2; grid-row: 1; flex-direction: column; align-items: flex-end; }
+        .brand-logo-link { justify-self: start; }
+        .side__pair { grid-template-columns: 1fr; }
+        .side__pair > div + div { border-left: 0; padding-left: 0; border-top: var(--rule) solid var(--brand-red); padding-top: var(--gap); }
       }
 
-      .social-links a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      .social-links a:hover {
-        text-decoration: underline;
-        text-underline-offset: 0.2em;
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .ticker__track { animation: none; }
+        .ticker { overflow-x: auto; }
+        .js .reveal, .js .rise { clip-path: none; opacity: 1; transform: none; transition: none; }
+        * { transition-duration: 0s !important; }
       }
     </style>
   </head>
   <body>
-    <main>
-      <img class="brand-logo" src="/bb-logo-s.svg" alt="BurritoBear" width="496" height="503" />
-      <h1 class="opening-announcement">OPEN NOW <span class="opening-details">380 BROOME ST<br />HOURS: 8am-4pm M-F, 9am-4pm S-S</span></h1>
-      <a href="https://order.toasttab.com/online/burrito-bear-380-broome-street" target="_blank" rel="noopener noreferrer" class="contact-btn order-btn">Order Pickup</a>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <div class="ticker" role="marquee" aria-label="OPEN NOW. 380 BROOME ST. HOURS: 8am-4pm M-F, 9am-4pm S-S">
+      <div class="ticker__track" aria-hidden="true">
+        {Array.from({ length: 8 }).map(() => (
+          <span>OPEN NOW ★ 380 BROOME ST ★ HOURS: 8am-4pm M-F, 9am-4pm S-S ★ all day breakfast burritos • COLORADO green chile • coffee • SODA ★</span>
+        ))}
+      </div>
+    </div>
+
+    <header class="masthead">
+      <div class="masthead__bar">
+        <p class="masthead__dateline label">
+          <span>New York, NY</span>
+          <strong id="dateline">380 BROOME ST</strong>
+        </p>
+        <a class="brand-logo-link" href="/" aria-label="BurritoBear — home">
+          <img class="brand-logo" src="/bb-logo-s.svg" alt="BurritoBear" width="496" height="503" />
+        </a>
+        <nav class="nav label" aria-label="Sections">
+          <a href="#menu">Menu</a>
+          <a href="#find-us">Find Us</a>
+          <a href="#order">Order</a>
+        </nav>
+      </div>
+      <div class="sheet" style="border-top:0;border-bottom:0;margin-top:0"><div class="rule-double" aria-hidden="true"></div></div>
+    </header>
+
+    <main id="main">
+      <section class="sheet front" aria-label="Front page">
+        <h1 class="opening-announcement">
+          <span class="fit-wrap"><span class="fit" data-fit tabindex="-1">OPEN NOW</span></span>
+          <span class="opening-details">
+            <span class="opening-details__addr">380 BROOME ST</span>
+            <span class="opening-details__hours">HOURS: <span class="nb">8am-4pm M-F,</span> <span class="nb">9am-4pm S-S</span></span>
+          </span>
+        </h1>
+
+        <div class="front__grid">
+          <div class="front__cell">
+            <figure class="bear">
+              <div class="bear__frame reveal" role="img" aria-label="A red line-drawn bear in a cowboy hat yawns, naps, and stretches">
+                <video
+                  autoplay muted loop playsinline preload="metadata"
+                  poster="/bearhomepage-poster.jpg" aria-hidden="true" tabindex="-1"
+                >
+                  <source src="/bearhomepage.webm" type="video/webm" />
+                  <source src="/bearhomepage.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <figcaption class="label"><span>Fig. 1</span><span>BurritoBear</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="front__cell tagline">
+            <p class="label">In this edition</p>
+            <ul>
+              {tagline.map((t, i) => (
+                <li class="rise" style={`transition-delay:${i * 70}ms`}><span>{t}</span><i aria-hidden="true">0{i + 1}</i></li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="front__cell order-block">
+            <p class="big">OPEN NOW — 380 BROOME ST</p>
+            <a href={ORDER_URL} target="_blank" rel="noopener noreferrer" class="contact-btn order-btn">Order Pickup <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet menu" id="menu" aria-labelledby="menu-title" style="margin-top:var(--page)">
+        <div class="section-head label"><span>Page 2</span><span>All prices in USD</span></div>
+        <h2 class="menu__title"><span class="fit-wrap"><span class="fit" id="menu-title" data-fit style="font-size:14vw">THE MENU</span></span></h2>
+        <div class="menu__cols">
+          {burritos.map((b) => (
+            <article class="item rise">
+              <h3 class="item__name"><span>{b.name[0]}</span><span>{b.name[1]}</span></h3>
+              <div class="item__row"><span class="price"><b>$</b><i>{b.price}</i></span></div>
+              <p class="item__copy">{b.copy}</p>
+              <p class="item__kcal">{b.kcal}</p>
+            </article>
+          ))}
+          <aside class="side rise" aria-label="Salsas, add-ons and drinks">
+            <div class="side__pair">
+              <div><h3>SALSAS</h3><p>Habanero / Dreamy Red</p><p class="p">$2.5</p></div>
+              <div><h3>ADD</h3><p>Bacon / Chorizo</p><p class="p">$2.5</p></div>
+            </div>
+            <div class="drinks">
+              <h3>DRINKS</h3>
+              <ul>
+                {drinks.map((d) => (<li data-price="$3"><span>{d}</span><hr aria-hidden="true" /></li>))}
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="sheet classifieds" id="find-us" aria-labelledby="class-title" style="margin-top:var(--page)">
+        <div class="section-head label"><span>Classifieds</span><span id="class-title">Location &amp; Hours</span></div>
+        <div class="classifieds__grid">
+          <div class="ad rise">
+            <p class="label">Find us</p>
+            <h2>OPEN NOW</h2>
+            <span class="stamp">Take-out</span>
+          </div>
+          <div class="ad rise">
+            <p class="label">Address</p>
+            <address>380 BROOME ST<br />New York, NY</address>
+          </div>
+          <div class="ad rise">
+            <p class="label">Hours</p>
+            <dl>
+              <dt>M-F</dt><dd>8am-4pm</dd>
+              <dt>S-S</dt><dd>9am-4pm</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet cta" id="order" aria-label="Order" style="margin-top:var(--page)">
+        <a class="cta__link" href={ORDER_URL} target="_blank" rel="noopener noreferrer">
+          <span class="fit-wrap"><span class="fit" data-fit>ORDER PICKUP →</span></span>
+        </a>
+        <div class="cta__meta label"><span>380 BROOME ST</span><span>HOURS: <span class="nb">8am-4pm M-F,</span> <span class="nb">9am-4pm S-S</span></span></div>
+      </section>
     </main>
 
-    <footer>
+    <footer class="colophon sheet" style="margin:var(--page) var(--page) 0">
+      <div class="rule-double" aria-hidden="true"></div>
       <div class="social-links">
-        <a href="mailto:hello@burritobear.com">Contact Us</a>
-        <span>&bull;</span>
-        <a href="https://www.instagram.com/burritobearnyc" target="_blank" rel="noopener noreferrer">Insta</a>
-        <span>&bull;</span>
-        <a href="https://www.tiktok.com/@burritobearnyc" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href={MAIL_URL}>Contact Us</a>
+        <span aria-hidden="true">&bull;</span>
+        <a href={INSTA_URL} target="_blank" rel="noopener noreferrer">Insta</a>
+        <span aria-hidden="true">&bull;</span>
+        <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer">TikTok</a>
       </div>
+      <p class="colophon__small label"><span>BurritoBear</span><span>380 Broome St, New York</span></p>
     </footer>
+
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+
+        // Dateline: today's date, set client-side.
+        var dl = document.getElementById("dateline");
+        if (dl) {
+          try { dl.textContent = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }); } catch (e) {}
+        }
+
+        // Fit giant headlines to their column, whatever the font metrics are.
+        function fit() {
+          document.querySelectorAll("[data-fit]").forEach(function (el) {
+            var box = el.parentElement;
+            el.style.fontSize = "100px";
+            var w = el.scrollWidth, avail = box.clientWidth;
+            if (w > 0 && avail > 0) el.style.fontSize = Math.floor((100 * avail) / w) + "px";
+          });
+        }
+        fit();
+        window.addEventListener("resize", fit);
+        window.addEventListener("load", fit);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+        // Controlled reveals.
+        var els = document.querySelectorAll(".reveal, .rise");
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduce || !("IntersectionObserver" in window)) {
+          els.forEach(function (e) { e.classList.add("in"); });
+        } else {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+          }, { threshold: 0.12 });
+          els.forEach(function (e) { io.observe(e); });
+        }
+
+        // Respect reduced motion for the video.
+        if (reduce) { var v = document.querySelector("video"); if (v) { v.removeAttribute("autoplay"); v.pause(); } }
+      })();
+    </script>
   </body>
 </html>
