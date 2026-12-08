@@ -100,7 +100,14 @@ const merch = [
       .sign .hours{font:700 clamp(14px,2vw,29px)/1.2 var(--font-head);margin-top:12px;text-transform:uppercase}
       .nb{white-space:nowrap}
       .hang{position:relative;max-width:1100px;margin:0 auto;padding-top:clamp(70px,11vw,160px)}.cords{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}.cords path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round}.cords circle{fill:var(--red)}.cords #n1,.cords #n2{display:none}.sign{cursor:grab;will-change:transform}
-      .bear-s{display:block;width:clamp(120px,20vw,287px);height:auto;margin-top:clamp(8px,1.5vw,24px)}
+      /* glass stickers on the sign */
+      .hang{padding-bottom:clamp(40px,6vw,90px)}
+      .gs{position:absolute;z-index:3;display:block;pointer-events:none;transform:translate3d(var(--px,0),var(--py,0),0) rotate(var(--r,0deg));will-change:transform}
+      .gs img{display:block;width:100%;height:auto;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 10px 16px rgba(60,0,0,.22))}
+      .gs::after{content:"";position:absolute;inset:0;-webkit-mask:var(--img) center/100% 100% no-repeat;mask:var(--img) center/100% 100% no-repeat;background:linear-gradient(115deg,rgba(255,255,255,0) calc(var(--sh,30%) - 14%),rgba(255,255,255,.55) var(--sh,30%),rgba(255,255,255,0) calc(var(--sh,30%) + 14%));mix-blend-mode:soft-light}
+      .gs-arrow{right:-4%;top:clamp(10px,3vw,40px);width:clamp(70px,13vw,190px)}
+      .gs-flags{right:-3%;bottom:0;width:clamp(90px,16vw,230px)}
+      .gs-bear{left:-3%;bottom:0;width:clamp(100px,19vw,270px)}
       .zig{display:none;position:absolute;right:calc(var(--m) - 6px);bottom:clamp(0px,1vw,14px);width:clamp(110px,20vw,290px);z-index:2}
       .bear{display:flex;align-items:flex-end;margin-top:clamp(10px,2vw,30px);position:relative;z-index:1}
       .bear video{width:clamp(180px,24vw,340px);height:auto;border-radius:20px}
@@ -253,8 +260,10 @@ const merch = [
                 <p class="addr">380 Broome St, NYC</p>
                 <p class="hours">HOURS: <span class="nb">8am-4pm M-F,</span> <span class="nb">9am-4pm S-S</span></p>
               </div></div>
+              <span class="gs gs-arrow" data-d="1.5" style="--r:8deg;--img:url(/v2/st-arrow.png)"><img src="/v2/st-arrow.png" alt="" aria-hidden="true" width="289" height="332" /></span>
+              <span class="gs gs-flags" data-d="1" style="--r:-6deg;--img:url(/v2/st-flag1.png)"><img src="/v2/st-flag1.png" alt="" aria-hidden="true" width="234" height="231" /></span>
+              <span class="gs gs-bear" data-d="2" style="--r:-4deg;--img:url(/v2/st-bear.png)"><img src="/v2/st-bear.png" alt="" aria-hidden="true" width="305" height="295" /></span>
             </div>
-            <img class="bear-s" src="/v2/bear-sprawl.png" alt="" aria-hidden="true" width="305" height="295" />
           </section>
 
           <section class="menu" id="menu" aria-labelledby="menu-h">
@@ -404,6 +413,26 @@ const merch = [
         addEventListener('resize',reveal);addEventListener('load',reveal);
         if(document.fonts&&document.fonts.ready)document.fonts.ready.then(reveal);
         reveal();
+
+        /* glass stickers: pointer + scroll parallax */
+        (function(){
+          var hero=document.querySelector('.hero'),gs=[].slice.call(document.querySelectorAll('.gs'));
+          if(!hero||!gs.length||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+          var tx=0,ty=0,cx=0,cy=0,raf=0;
+          function frame(){
+            cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
+            var sy=Math.min(window.scrollY,900);
+            gs.forEach(function(g){var d=+g.dataset.d||1;
+              g.style.setProperty('--px',(cx*d*-22).toFixed(1)+'px');
+              g.style.setProperty('--py',(cy*d*-16+sy*d*.07).toFixed(1)+'px');
+              g.style.setProperty('--sh',(50+cx*40+cy*20+sy*.05*d).toFixed(1)+'%');});
+            raf=(Math.abs(tx-cx)>.002||Math.abs(ty-cy)>.002)?requestAnimationFrame(frame):0;
+          }
+          function kick(){if(!raf)raf=requestAnimationFrame(frame);}
+          window.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;kick();},{passive:true});
+          window.addEventListener('scroll',function(){var sy=Math.min(window.scrollY,900);gs.forEach(function(g){var d=+g.dataset.d||1;g.style.setProperty('--py',(cy*d*-16+sy*d*.07).toFixed(1)+'px');});},{passive:true});
+          frame();
+        })();
 
         /* hanging sign: damped pendulum, cords flex with motion */
         (function(){
