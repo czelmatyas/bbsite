@@ -126,11 +126,17 @@ const merch = [
       /* about */
       .about{padding:clamp(70px,9vw,130px) var(--m) clamp(50px,6vw,90px);position:relative}
       .menu-wrap{position:relative}
-      .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end}
+      .meta{display:flex;justify-content:space-between;gap:12px;border-top:3px solid var(--red);border-bottom:1px solid var(--red);padding:9px 0;margin-bottom:clamp(24px,3.5vw,52px);font:800 11px/1 var(--font-label);letter-spacing:.08em;text-transform:uppercase}
+      .intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0;align-items:end}
+      .intro>div{padding-right:clamp(16px,2.5vw,40px)}
+      .col-r{border-left:1px solid var(--red);padding-left:clamp(16px,2.5vw,40px);align-self:stretch;display:flex;align-items:center}
+      .hair{border:0;border-top:1px solid var(--red);margin:clamp(24px,3.5vw,52px) 0 0}
+      .lead::first-letter{font:400 3.3em/.78 var(--font-display);float:left;padding:.07em .1em 0 0}
+      .col-l{border-right:1px solid var(--red);padding-right:clamp(16px,2.5vw,40px);display:flex;align-items:center}
       .about h2{font-size:clamp(64px,8.6vw,124px)}
       .lead{font:700 clamp(18px,2.2vw,30px)/1.15 var(--font-head);margin-top:clamp(14px,1.6vw,22px);max-width:20em}
       .forest{width:100%;height:auto}
-      .rowb{display:grid;grid-template-columns:minmax(0,36fr) minmax(0,47fr);justify-content:space-between;gap:clamp(20px,4vw,60px);align-items:stretch;margin-top:clamp(24px,4vw,56px)}
+      .rowb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,2.5vw,40px);align-items:stretch;margin-top:clamp(24px,3.5vw,52px)}
       .colorado{width:100%;height:auto;align-self:center}
       .factcard{position:relative;min-height:clamp(240px,28vw,406px);list-style:none;margin-bottom:44px}
       .factcard ol{list-style:none;display:grid;gap:16px}
@@ -145,9 +151,7 @@ const merch = [
       @keyframes pop{from{opacity:0;transform:translateY(36px) scale(.96)}to{opacity:1;transform:none}}
       .js .factcard{cursor:pointer}
       @media (hover:hover){.js .factcard{cursor:none}}
-      .stk{position:absolute;z-index:5;left:0;top:0;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .18s,transform .22s cubic-bezier(.2,.9,.25,1.2);display:none;align-items:center;white-space:nowrap;color:var(--red);width:212px;height:94px;padding:0 70px 0 24px;font:700 14px/1 var(--font-head);letter-spacing:.04em;text-transform:uppercase}
-      .stk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-1}
-      .stk svg polygon{fill:var(--paper);stroke:var(--red);stroke-width:3;stroke-linejoin:round}
+      .stk{position:absolute;z-index:5;left:0;top:0;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .18s,transform .22s cubic-bezier(.2,.9,.25,1.2);display:none;align-items:center;white-space:nowrap;color:var(--red);background:var(--paper);border:3px solid var(--red);border-radius:50%;width:150px;height:86px;justify-content:center;text-align:center;line-height:1.1;font:700 14px/1 var(--font-head);letter-spacing:.04em;text-transform:uppercase}
       .js .stk{display:inline-flex}
       .factcard.hov .stk,.factcard:focus-visible .stk{opacity:1;transform:translate(-50%,-50%) scale(1)}
       @media (hover:none){.stk{left:auto;top:auto;right:12px;bottom:12px;opacity:1;transform:none}.factcard .stk{transform:none}}
@@ -200,7 +204,7 @@ const merch = [
         .bear{margin-top:8px}.bear video{width:44vw}
         .feat{grid-template-columns:1fr}.feat .vr{display:none}.feat article+article{margin-top:28px;padding-top:28px;border-top:1px solid var(--red)}
         .lists{grid-template-columns:1fr}
-        .intro{grid-template-columns:1fr}.rowb{grid-template-columns:1fr}
+        .intro{grid-template-columns:1fr}.rowb{grid-template-columns:1fr}.col-l,.col-r{border:0;padding:0}.intro>div{padding-right:0}.intro{gap:20px}
         .pl{grid-template-columns:repeat(2,minmax(0,1fr))}
         .cols{grid-template-columns:1fr}.cols>div{padding:24px 0!important}.cols>div+div{border-left:0;border-top:1px solid var(--red)}
         .mgrid{grid-template-columns:1fr}
@@ -278,20 +282,22 @@ const merch = [
       </div>
 
       <section class="about" id="about" aria-labelledby="why">
+        <div class="meta"><span>About</span><span>Bears love burritos</span><span>380 Broome St, New York</span></div>
         <div class="intro">
           <div>
             <h2 class="big" id="why">Why<br />Bears?</h2>
             <p class="lead">Because bears are cute and bears love burritos. Here are some fun facts about them:</p>
           </div>
-          <img class="forest" src="/v2/forest.png" alt="Illustration of a bear and two cubs in a pine forest" loading="lazy" />
+          <figure class="col-r"><img class="forest" src="/v2/forest.png" alt="Illustration of a bear and two cubs in a pine forest" loading="lazy" /></figure>
         </div>
+        <hr class="hair" />
         <div class="rowb">
-          <img class="colorado" src="/v2/colorado.png" alt="Welcome to Colorful Colorado sign" loading="lazy" />
+          <figure class="col-l"><img class="colorado" src="/v2/colorado.png" alt="Welcome to Colorful Colorado sign" loading="lazy" /></figure>
           <div class="factcard" id="factcard" role="button" tabindex="0" aria-label="Next fact" aria-describedby="factlive">
             <ol id="factlive" aria-live="polite">
               {facts.map((f, i) => <li class={i === 0 ? "fc on" : "fc"}>{f}</li>)}
             </ol>
-            <span class="stk" id="stk" aria-hidden="true"><svg viewBox="0 0 212 94" preserveAspectRatio="none"><polygon points="3,24 136,24 136,3 209,47 136,91 136,70 3,70" /></svg>Next fact</span>
+            <span class="stk" id="stk" aria-hidden="true">Next<br />fact</span>
           </div>
         </div>
         <div class="quote">
