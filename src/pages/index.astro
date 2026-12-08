@@ -161,9 +161,14 @@ const merch = [
       .quote{padding:clamp(40px,6vw,90px) 0 0}
       .quote blockquote{font:700 clamp(30px,4.5vw,64px)/1.12 var(--font-head);text-align:center;padding:clamp(28px,4.2vw,64px) 0;max-width:20em;margin:0 auto;text-wrap:balance}
       .places h3{font:700 clamp(32px,4.4vw,64px)/1 var(--font-head);text-transform:uppercase;margin:clamp(28px,4vw,56px) 0 clamp(24px,4vw,56px)}
-      .pl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,32px)}
-      .pl li{list-style:none}.pl svg{width:clamp(56px,7.5vw,108px);height:clamp(56px,7.5vw,108px);fill:var(--red);margin-bottom:clamp(14px,2vw,28px);transition:transform .3s}.pl li:hover svg{transform:translate(4px,-4px)}
-      .pl p{font:700 clamp(14px,1.3vw,18px)/1.3 var(--font-body)}
+      .post{position:relative;list-style:none;display:grid;gap:clamp(14px,2vw,26px);padding:6px 0 clamp(20px,3vw,40px)}
+      .post::before{content:"";position:absolute;left:50%;top:-10px;bottom:0;width:10px;margin-left:-5px;background:var(--red);border-radius:999px}
+      .sg{width:calc(50% * var(--w));position:relative;z-index:1}
+      .sg.r{justify-self:end}.sg.l{justify-self:start}
+      .board{display:block;transform:rotate(var(--a));transition:transform .45s cubic-bezier(.2,.9,.25,1.3);background:var(--red);color:#fff;font:700 clamp(18px,2.5vw,34px)/1.15 var(--font-head);padding:clamp(18px,2vw,28px) clamp(54px,5.5vw,80px) clamp(18px,2vw,28px) clamp(22px,2.4vw,34px);clip-path:polygon(0 0,calc(100% - clamp(36px,4vw,60px)) 0,100% 50%,calc(100% - clamp(36px,4vw,60px)) 100%,0 100%)}
+      .sg.r .board{transform-origin:0 50%}
+      .sg.l .board{transform-origin:100% 50%;text-align:right;padding:clamp(18px,2vw,28px) clamp(22px,2.4vw,34px) clamp(18px,2vw,28px) clamp(54px,5.5vw,80px);clip-path:polygon(clamp(36px,4vw,60px) 0,100% 0,100% 100%,clamp(36px,4vw,60px) 100%,0 50%)}
+      .sg:hover .board{transform:rotate(calc(var(--a) * -3))}
       /* catering */
       .cat{padding:clamp(40px,6.6vw,96px) var(--m);position:relative;z-index:2}
       .about{margin-bottom:0}
@@ -208,14 +213,14 @@ const merch = [
         .feat{grid-template-columns:1fr}.feat .vr{display:none}.feat article+article{margin-top:28px;padding-top:28px;position:relative}.feat article+article::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--red);border-radius:999px}
         .lists{grid-template-columns:1fr}
         .intro{grid-template-columns:1fr}.rowb{grid-template-columns:1fr}.col-l,.col-r{padding:0}.col-l::before,.col-r::before{display:none}.intro>div{padding-right:0}.intro{gap:20px}
-        .pl{grid-template-columns:repeat(2,minmax(0,1fr))}
+        .post::before{left:12px;margin-left:0}.sg{width:calc(100% - 34px)!important;justify-self:end!important}.sg.l .board{text-align:left;padding:clamp(18px,2vw,28px) clamp(54px,5.5vw,80px) clamp(18px,2vw,28px) clamp(22px,2.4vw,34px);clip-path:polygon(0 0,calc(100% - 36px) 0,100% 50%,calc(100% - 36px) 100%,0 100%)}.sg.l .board{transform-origin:0 50%}
         .cols{grid-template-columns:1fr}.cols>div{padding:24px 0!important}.cols>div+div::before{top:0;bottom:auto;left:0;right:0;width:auto;height:4px}
         .mgrid{grid-template-columns:1fr}
         .fcols{grid-template-columns:1fr 1fr}.fcols>.logo-c{grid-column:1/-1}
         
         
       }
-      @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rise{opacity:1;transform:none;transition:none}.btn,.pl svg{transition:none}}
+      @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rise{opacity:1;transform:none;transition:none}.btn,.board{transition:none}}
     </style>
   </head>
   <body>
@@ -308,11 +313,10 @@ const merch = [
           <hr class="rule2" />
           <div class="places">
             <h3>Places to eat your burrito</h3>
-            <ul class="pl">
-              {places.map((p) => (
-                <li class="rise">
-                  <svg viewBox="0 0 100 100" style={`transform:rotate(${p.r}deg)`} aria-hidden="true"><path d="M0 38h56V6l44 44-44 44V62H0z"/></svg>
-                  <p>{p.t}</p>
+            <ul class="post">
+              {places.map((p, i) => (
+                <li class={`sg ${i % 2 === 0 ? "r" : "l"} rise`} style={`--w:${[1, 0.86, 0.94, 1][i % 4]};--a:${[-1.5, 1.2, -1, 1.5][i % 4]}deg`}>
+                  <span class="board"><span>{p.t}</span></span>
                 </li>
               ))}
             </ul>
