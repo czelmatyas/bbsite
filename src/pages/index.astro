@@ -54,8 +54,8 @@ const merch = [
       @font-face{font-family:"Arial Rounded MT Bold";src:local("Arial Rounded MT Bold"),local("ArialRoundedMTBold"),url("/fonts/arial-rounded-mt-bold.woff2") format("woff2"),url("/fonts/arial-rounded-mt-bold.ttf") format("truetype");font-weight:400 700;font-display:swap}
       :root{--red:#ed1c24;--paper:#f9f8f5;--white:#fff;--m:48px;--font-display:"TEX Slab","BB V3","Alfa Slab One","Rockwell","Georgia",serif;--font-head:"Arial Rounded MT Bold","Nunito","Arial",sans-serif;--font-body:"Nunito","Arial Rounded MT Bold",sans-serif;--font-label:"TEX Sans","Archivo","Arial",sans-serif;--footer-h:0px}
       *{box-sizing:border-box;margin:0;padding:0}
-      html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-      body{background:var(--red);color:var(--red);font:700 18px/1.4 var(--font-body);overflow-x:hidden}
+      html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+      body{background:var(--red);color:var(--red);font:700 18px/1.4 var(--font-body);overflow-x:clip}
       a{color:inherit}
       img,video{display:block;max-width:100%}
       :focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
