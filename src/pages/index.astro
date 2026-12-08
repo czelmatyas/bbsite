@@ -59,8 +59,9 @@ const merch = [
       img,video{display:block;max-width:100%}
       :focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
       .skip{position:absolute;left:-999px;top:8px;background:var(--red);color:#fff;padding:8px 14px;border-radius:8px;z-index:99}.skip:focus{left:8px}
-      .sheet{position:relative;z-index:2;background:var(--white);transition:background-color .8s ease;margin-bottom:var(--footer-h)}
+      .sheet{position:relative;z-index:2;background:var(--white);margin-bottom:var(--footer-h)}
       .sheet.is-paper{background:var(--paper)}
+      .wash{position:absolute;top:-100vh;bottom:0;left:0;right:0;background:var(--paper);z-index:-1;clip-path:circle(0 at 50% 100vh);pointer-events:none}
       .edge{position:absolute;left:0;right:0;bottom:-3px;height:24px;background:url(/v2/scallop-bottom.png) center bottom/auto 100% repeat-x;pointer-events:none}
       @media (min-width:1255px){.edge{height:auto;aspect-ratio:1254/24;background-size:100% 100%}}
       .big{font-family:var(--font-label);font-weight:900;line-height:.86;letter-spacing:-.02em;text-transform:uppercase}
@@ -253,6 +254,7 @@ const merch = [
       </div>
 
       <section class="about" id="about" aria-labelledby="why">
+        <div class="wash" id="wash" aria-hidden="true"></div>
         <div class="intro">
           <div>
             <h2 class="big" id="why">Why<br />Bears?</h2>
@@ -343,7 +345,13 @@ const merch = [
         /* menu sheet slides up, revealing "Why bears" that stays put underneath */
         var mw=document.querySelector('.menu-wrap'),ab=document.getElementById('about'),tick=false;
         var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-        function under(){tick=false;if(!ab)return;s.classList.toggle('is-paper',ab.getBoundingClientRect().top<innerHeight*0.6);}
+        var wash=document.getElementById('wash');
+        function under(){tick=false;if(!ab)return;var vh=innerHeight,top=ab.getBoundingClientRect().top;
+          if(calm){s.classList.toggle('is-paper',top<vh*0.6);return;}
+          var p=Math.max(0,Math.min(1,(vh*0.95-top)/(vh*0.85)));
+          if(p>=1){s.classList.add('is-paper');wash.style.clipPath='none';}
+          else{s.classList.remove('is-paper');var r=p*1.1*Math.hypot(innerWidth/2,vh);wash.style.clipPath="circle("+r+"px at 50% "+vh+"px)";}
+        }
         addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(under);}},{passive:true});
         addEventListener("resize",under);under();
         function reveal(){
