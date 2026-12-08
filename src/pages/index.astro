@@ -223,7 +223,7 @@ const merch = [
       /* footer */
       footer.colophon{position:fixed;left:0;right:0;bottom:0;z-index:1;background:var(--red);color:#fff;padding:clamp(40px,7vw,110px) var(--m) 28px}
       footer.static{position:relative}
-      .word{margin:0}.word img{display:block;width:100%;height:auto;max-height:max(110px,calc(100svh - 480px));object-fit:contain}
+      .word{margin:0}.word img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
       .fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(32px,4.5vw,64px);align-items:start}
       
       .fcols .col{font:700 clamp(13px,1.15vw,16px)/1.5 var(--font-head)}
@@ -421,6 +421,8 @@ const merch = [
         addEventListener("resize",under);under();
         function reveal(){
           fit();
+          var im=f.querySelector('.word img'),hd=document.querySelector('header.top');
+          if(im&&hd){im.style.height='0';var nw=f.offsetHeight,nat=im.parentNode.clientWidth*128/402,tg=innerHeight-hd.offsetHeight-40-nw;im.style.height=Math.max(110,Math.min(nat,tg))+'px';}
           var h=f.offsetHeight;
           if(h>=innerHeight*0.98){f.classList.add('static');s.style.marginBottom='0';}
           else{f.classList.remove('static');s.style.marginBottom=h+'px';}
