@@ -220,18 +220,6 @@ const merch = [
       .mrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:16px}
       .mrow h3{font:700 clamp(20px,2.1vw,30px)/1.1 var(--font-head)}.mrow b{font:700 clamp(24px,2.6vw,36px)/1 var(--font-head)}
       .mgrid p{font:700 clamp(13px,1.2vw,15px)/1.4 var(--font-body);margin:10px 0 20px}
-      /* desktop: menu bar between two rules, items spread across */
-      @media (min-width:1024px){
-        header.top{grid-template-areas:"date logo ." "nav nav nav";row-gap:6px;padding-bottom:0}
-        header.top::after{display:none}
-        .dateline{grid-area:date}.logo{grid-area:logo}
-        nav.nav{grid-area:nav;position:relative;justify-content:space-between;flex-wrap:nowrap;gap:0;padding:12px 0 12px}
-        nav.nav::before,nav.nav::after{content:"";position:absolute;left:0;right:0;height:3px;border-radius:999px;background:var(--red)}
-        nav.nav::before{top:0}nav.nav::after{bottom:0}
-        nav.nav a{font-size:clamp(12px,1.15vw,17px)}
-        nav.nav a:first-child{padding-left:0;--nx:0px}
-        nav.nav a.order{margin-right:0}
-      }
       /* newspaper section: more air between columns, captions and the closing rule */
       .np{padding-bottom:clamp(48px,4.6vw,88px)}
       .np>div{padding:0 clamp(20px,3.2vw,64px)}.np>div:first-child{padding-left:0}.np>div:last-child{padding-right:0}
