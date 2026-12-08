@@ -199,7 +199,7 @@ const merch = [
       .merch{padding:clamp(40px,6vw,90px) var(--m) calc(clamp(60px,8vw,120px) + 24px)}
       .merch h2{font-size:clamp(64px,12.3vw,178px);margin-bottom:clamp(30px,5vw,72px)}
       .mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
-      .mgrid img{width:100%;aspect-ratio:1/.925;object-fit:cover;border-radius:20px}
+      .mph{overflow:hidden;border-radius:20px;transform:translateZ(0)}.mgrid img{display:block;width:100%;aspect-ratio:1/.925;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}.mgrid article:hover .mph img,.mgrid article:focus-within .mph img{transform:scale(1.08)}@media (prefers-reduced-motion:reduce){.mgrid img{transition:none}.mgrid article:hover .mph img{transform:none}}
       .mrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:16px}
       .mrow h3{font:700 clamp(20px,2.1vw,30px)/1.1 var(--font-head)}.mrow b{font:700 clamp(24px,2.6vw,36px)/1 var(--font-head)}
       .mgrid p{font:700 clamp(13px,1.2vw,15px)/1.4 var(--font-body);margin:10px 0 20px}
@@ -366,7 +366,7 @@ const merch = [
         <div class="mgrid">
           {merch.map((m) => (
             <article class="rise">
-              <img src={m.img} alt={m.alt} loading="lazy" />
+              <div class="mph"><img src={m.img} alt={m.alt} loading="lazy" /></div>
               <div class="mrow"><h3>{m.name}</h3><b>{m.price}</b></div>
               <p>{m.copy}</p>
               <a class="btn ghost" href={MAIL_URL + "?subject=" + encodeURIComponent(m.name)}>Buy <svg viewBox="0 0 14 12" aria-hidden="true"><path d="M0 4.5h8V0l6 6-6 6V7.5H0z"/></svg></a>
