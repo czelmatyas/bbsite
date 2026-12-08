@@ -59,7 +59,7 @@ const merch = [
       img,video{display:block;max-width:100%}
       :focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
       .skip{position:absolute;left:-999px;top:8px;background:var(--red);color:#fff;padding:8px 14px;border-radius:8px;z-index:99}.skip:focus{left:8px}
-      .sheet{position:relative;z-index:2;background:var(--white);transition:background-color .25s ease-out;margin-bottom:var(--footer-h)}
+      .sheet{position:relative;z-index:2;background:var(--white);transition:background-color .25s ease-out;margin-bottom:var(--footer-h);border-radius:0 0 clamp(28px,4vw,56px) clamp(28px,4vw,56px)}
       .sheet.is-paper{background:var(--paper)}
       .edge{position:absolute;left:0;right:0;bottom:-3px;height:24px;background:url(/v2/scallop-bottom.png) center bottom/auto 100% repeat-x;pointer-events:none}
       @media (min-width:1255px){.edge{height:auto;aspect-ratio:1254/24;background-size:100% 100%}}
@@ -374,7 +374,6 @@ const merch = [
           ))}
         </div>
       </section>
-      <div class="edge" aria-hidden="true"></div>
     </div>
 
     <footer class="colophon" id="footer">
