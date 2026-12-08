@@ -87,16 +87,16 @@ const merch = [
       nav.nav a:hover{background:var(--paper)}
       nav.nav a.order{background:var(--red);color:#fff}nav.nav a.order:hover{background:#c9141b}
       /* hero */
-      .hero{position:relative;background:var(--red);padding:clamp(50px,8vw,120px) var(--m) clamp(40px,6vw,90px)}
+      .hero{position:relative;background:var(--paper);padding:clamp(50px,8vw,120px) var(--m) clamp(40px,6vw,90px)}
       .hero::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);aspect-ratio:1254/24;background:url(/v2/scallop-top.png) center/100% 100% no-repeat;pointer-events:none}
-      .sign{border:clamp(5px,.55vw,8px) solid #fff;border-radius:clamp(26px,4vw,56px);padding:clamp(6px,.7vw,10px);position:relative;z-index:1}
+      .sign{border:clamp(5px,.55vw,8px) solid var(--red);border-radius:clamp(26px,4vw,56px);padding:clamp(6px,.7vw,10px);position:relative;z-index:1}
       .sign>div{background:#fff;border:clamp(2px,.25vw,4px) solid var(--red);border-radius:clamp(18px,3vw,44px);text-align:center;padding:clamp(44px,8vw,112px) 16px clamp(40px,7vw,100px)}
       .sign h1{font:400 clamp(54px,8.9vw,128px)/.95 var(--font-display);letter-spacing:.005em}
       .sign .addr{font:700 clamp(26px,4.4vw,64px)/1.1 var(--font-head);margin-top:clamp(16px,2.4vw,34px)}
       .sign .hours{font:700 clamp(14px,2vw,29px)/1.2 var(--font-head);margin-top:12px;text-transform:uppercase}
       .nb{white-space:nowrap}
-      .hang{position:relative;max-width:1100px;margin:0 auto;padding-top:clamp(70px,11vw,160px)}.cords{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}.cords path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}.cords circle{fill:#fff}.cords #n1,.cords #n2{display:none}.sign{cursor:grab;will-change:transform}
-      .bear-s{filter:brightness(0) invert(1);display:block;width:clamp(120px,20vw,287px);height:auto;margin-top:clamp(8px,1.5vw,24px)}
+      .hang{position:relative;max-width:1100px;margin:0 auto;padding-top:clamp(70px,11vw,160px)}.cords{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}.cords path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round}.cords circle{fill:var(--red)}.cords #n1,.cords #n2{display:none}.sign{cursor:grab;will-change:transform}
+      .bear-s{display:block;width:clamp(120px,20vw,287px);height:auto;margin-top:clamp(8px,1.5vw,24px)}
       .zig{display:none;position:absolute;right:calc(var(--m) - 6px);bottom:clamp(0px,1vw,14px);width:clamp(110px,20vw,290px);z-index:2}
       .bear{display:flex;align-items:flex-end;margin-top:clamp(10px,2vw,30px);position:relative;z-index:1}
       .bear video{width:clamp(180px,24vw,340px);height:auto;border-radius:20px}
