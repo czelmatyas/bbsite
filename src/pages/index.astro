@@ -221,7 +221,7 @@ const merch = [
       .mrow h3{font:700 clamp(20px,2.1vw,30px)/1.1 var(--font-head)}.mrow b{font:700 clamp(24px,2.6vw,36px)/1 var(--font-head)}
       .mgrid p{font:700 clamp(13px,1.2vw,15px)/1.4 var(--font-body);margin:10px 0 20px}
       /* desktop: menu bar between two rules, items spread across */
-      @media (min-width:1200px){
+      @media (min-width:1024px){
         header.top{grid-template-areas:"date logo ." "nav nav nav";row-gap:6px;padding-bottom:0}
         header.top::after{display:none}
         .dateline{grid-area:date}.logo{grid-area:logo}
@@ -279,9 +279,9 @@ const merch = [
         
       }
       @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rise{opacity:1;transform:none;transition:none}.btn,.board{transition:none}}
-      /* tablet only (821–1199px): logo left, hamburger right */
+      /* tablet only (821–1023px): logo left, hamburger right */
       .burger{display:none}
-      @media (min-width:821px) and (max-width:1199px){
+      @media (min-width:821px) and (max-width:1023px){
         header.top{grid-template-columns:1fr auto;grid-template-areas:none;justify-items:stretch;padding:10px var(--m);row-gap:0}
         header.top .dateline{display:none}
         header.top .logo{order:0;grid-column:1;justify-self:start}
@@ -490,7 +490,7 @@ const merch = [
           bt.addEventListener('click',function(){set(!hd.classList.contains('open'));});
           hd.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
           addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
-          addEventListener('resize',function(){if(innerWidth>1199)set(false);});
+          addEventListener('resize',function(){if(innerWidth>1023)set(false);});
         })();
         /* glass stickers: pointer + scroll parallax */
         (function(){
