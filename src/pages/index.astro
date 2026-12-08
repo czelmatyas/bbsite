@@ -59,7 +59,8 @@ const merch = [
       img,video{display:block;max-width:100%}
       :focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
       .skip{position:absolute;left:-999px;top:8px;background:var(--red);color:#fff;padding:8px 14px;border-radius:8px;z-index:99}.skip:focus{left:8px}
-      .sheet{position:relative;z-index:2;background:var(--white);margin-bottom:var(--footer-h)}
+      .sheet{position:relative;z-index:2;background:var(--white);transition:background-color .8s ease;margin-bottom:var(--footer-h)}
+      .sheet.is-paper{background:var(--paper)}
       .edge{position:absolute;left:0;right:0;bottom:-3px;height:24px;background:url(/v2/scallop-bottom.png) center bottom/auto 100% repeat-x;pointer-events:none}
       @media (min-width:1255px){.edge{height:auto;aspect-ratio:1254/24;background-size:100% 100%}}
       .big{font-family:var(--font-label);font-weight:900;line-height:.86;letter-spacing:-.02em;text-transform:uppercase}
@@ -117,8 +118,8 @@ const merch = [
       .note p{font:700 clamp(12px,1.1vw,14px)/1.4 var(--font-body);max-width:46ch}
       .store{margin-top:clamp(28px,3.5vw,48px);border-radius:20px;overflow:hidden}.store img{width:100%;height:auto}
       /* about */
-      .about{background:var(--paper);padding:clamp(70px,9vw,130px) var(--m) clamp(50px,6vw,90px);position:relative;z-index:1;will-change:transform}
-      .menu-wrap{position:relative;z-index:3;background:var(--white);border-radius:0 0 100px 100px}
+      .about{padding:clamp(70px,9vw,130px) var(--m) clamp(50px,6vw,90px);position:relative}
+      .menu-wrap{position:relative}
       .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end}
       .about h2{font-size:clamp(64px,8.6vw,124px)}
       .lead{font:700 clamp(18px,2.2vw,30px)/1.15 var(--font-head);margin-top:clamp(14px,1.6vw,22px);max-width:20em}
@@ -134,7 +135,7 @@ const merch = [
       .pl li{list-style:none}.pl svg{width:clamp(56px,7.5vw,108px);height:clamp(56px,7.5vw,108px);fill:var(--red);margin-bottom:clamp(14px,2vw,28px);transition:transform .3s}.pl li:hover svg{transform:translate(4px,-4px)}
       .pl p{font:700 clamp(14px,1.3vw,18px)/1.3 var(--font-body)}
       /* catering */
-      .cat{background:var(--paper);padding:clamp(40px,6.6vw,96px) var(--m);position:relative;z-index:2}
+      .cat{padding:clamp(40px,6.6vw,96px) var(--m);position:relative;z-index:2}
       .about{margin-bottom:0}
       .card{background:var(--white);border-radius:40px;padding:clamp(28px,4.3vw,62px)}
       .card h2{font-size:clamp(52px,9.7vw,140px);text-align:center;margin:clamp(32px,5vw,70px) 0}
@@ -148,7 +149,7 @@ const merch = [
       ol.steps{list-style:none;display:grid;gap:16px}ol.steps li{display:flex;gap:14px;align-items:center;font:700 clamp(15px,1.5vw,22px)/1.25 var(--font-head)}ol.steps b{font:900 clamp(30px,3.4vw,48px)/1 var(--font-label)}
       .cta{text-align:center;margin-top:clamp(28px,4vw,56px)}
       /* merch */
-      .merch{background:var(--paper);padding:clamp(40px,6vw,90px) var(--m) calc(clamp(60px,8vw,120px) + 24px)}
+      .merch{padding:clamp(40px,6vw,90px) var(--m) calc(clamp(60px,8vw,120px) + 24px)}
       .merch h2{font-size:clamp(64px,12.3vw,178px);margin-bottom:clamp(30px,5vw,72px)}
       .mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
       .mgrid img{width:100%;aspect-ratio:1/.925;object-fit:cover;border-radius:20px}
@@ -181,7 +182,7 @@ const merch = [
         .cols{grid-template-columns:1fr}.cols>div{padding:24px 0!important}.cols>div+div{border-left:0;border-top:1px solid var(--red)}
         .mgrid{grid-template-columns:1fr}
         .fcols{grid-template-columns:1fr 1fr}.fcols>.logo-c{grid-column:1/-1}
-        .menu-wrap{border-radius:0 0 48px 48px}
+        
         
       }
       @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rise{opacity:1;transform:none;transition:none}.btn,.pl svg{transition:none}}
@@ -342,9 +343,9 @@ const merch = [
         /* menu sheet slides up, revealing "Why bears" that stays put underneath */
         var mw=document.querySelector('.menu-wrap'),ab=document.getElementById('about'),tick=false;
         var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-        function under(){tick=false;if(!mw||!ab)return;var b=mw.getBoundingClientRect().bottom;ab.style.transform=(!calm&&b>0&&b<innerHeight)?'translateY('+(-b)+'px)':'';}
+        function under(){tick=false;if(!ab)return;s.classList.toggle('is-paper',ab.getBoundingClientRect().top<innerHeight*0.6);}
         addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(under);}},{passive:true});
-        addEventListener('resize',under);
+        addEventListener("resize",under);under();
         function reveal(){
           fit();
           var h=f.offsetHeight;
