@@ -167,8 +167,8 @@ const merch = [
       @keyframes pop{from{opacity:0;transform:translateY(36px) scale(.96)}to{opacity:1;transform:none}}
       .js .factcard{cursor:pointer}
       @media (hover:hover){.js .factcard{cursor:none}}
-      .stk{position:absolute;z-index:5;left:0;top:0;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .18s,transform .22s cubic-bezier(.2,.9,.25,1.2);display:none;align-items:center;white-space:nowrap;color:var(--red);background:var(--paper);border:3px solid var(--red);border-radius:12px;padding:0 14px;height:34px;justify-content:center;text-align:center;line-height:1.1;font:700 14px/1 var(--font-head);letter-spacing:0;text-transform:none}
-      .js .stk{display:inline-flex}
+      .stk{position:absolute;z-index:5;left:0;top:0;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .18s,transform .22s cubic-bezier(.2,.9,.25,1.2);display:none;width:clamp(110px,10.4vw,150px)}.stk img{display:block;width:100%;height:auto}
+      .js .stk{display:block}
       .factcard.hov .stk,.factcard:focus-visible .stk{opacity:1;transform:translate(-50%,-50%) scale(1)}
       @media (hover:none){.stk{left:auto;top:auto;right:12px;bottom:12px;opacity:1;transform:none}.factcard .stk{transform:none}}
       /* about: newspaper grid */
@@ -320,8 +320,6 @@ const merch = [
       </div>
 
       <section class="about" id="about" aria-labelledby="why">
-        <hr class="rule2" />
-        <p class="kick"><span>Feature</span><span>Fun facts</span></p>
         <h2 class="big" id="why">Why Bears?</h2>
         <hr class="hair" />
         <div class="np">
@@ -337,7 +335,7 @@ const merch = [
               <ol id="factlive" aria-live="polite">
                 {facts.map((f, i) => <li class={i === 0 ? "fc on" : "fc"}>{f}</li>)}
               </ol>
-              <span class="stk" id="stk" aria-hidden="true">Next fact</span>
+              <span class="stk" id="stk" aria-hidden="true"><img src="/v2/next-fact.png" alt="" width="1943" height="968" /></span>
             </div>
           </div>
         </div>
