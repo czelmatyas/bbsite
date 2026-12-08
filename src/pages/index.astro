@@ -62,7 +62,7 @@ const merch = [
       .sheet{position:relative;z-index:2;background:var(--white);margin-bottom:var(--footer-h);border-radius:0 0 40px 40px}
       .big{font-family:var(--font-label);font-weight:900;line-height:.86;letter-spacing:-.02em;text-transform:uppercase}
       .label{font:800 13px/1 var(--font-label);letter-spacing:.06em;text-transform:uppercase}
-      .btn{display:inline-flex;align-items:center;gap:10px;font:800 13px/1 var(--font-label);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:15px 20px;border-radius:7.25px;background:var(--red);color:#fff;border:2px solid var(--red);transition:transform .2s,background .2s,color .2s}
+      .btn{display:inline-flex;align-items:center;gap:10px;font:700 14px/1 var(--font-head);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;padding:15px 20px;border-radius:7.25px;background:var(--red);color:#fff;border:2px solid var(--red);transition:transform .2s,background .2s,color .2s}
       .btn:hover{transform:translateY(-2px)}
       .btn.ghost{background:transparent;color:var(--red)}.btn.ghost:hover{background:var(--red);color:#fff}
       .btn svg{width:14px;height:12px;fill:currentColor;transition:transform .2s}.btn:hover svg{transform:translateX(3px)}
@@ -72,7 +72,7 @@ const merch = [
       .dateline{font:800 clamp(11px,1.1vw,16px)/1.15 var(--font-label);letter-spacing:.02em;text-transform:uppercase;max-width:15ch;padding-top:6px}
       .logo img{width:clamp(70px,8vw,112px);height:auto}
       nav.nav{display:flex;gap:6px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
-      nav.nav a{font:800 clamp(11px,1.1vw,16px)/1 var(--font-label);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;padding:12px 14px;border-radius:7.25px;transition:background .2s,color .2s}
+      nav.nav a{font:700 clamp(11px,1.1vw,16px)/1 var(--font-head);letter-spacing:.03em;text-transform:uppercase;text-decoration:none;padding:12px 14px;border-radius:7.25px;transition:background .2s,color .2s}
       nav.nav a:hover{background:var(--paper)}
       nav.nav a.order{background:var(--red);color:#fff}nav.nav a.order:hover{background:#c9141b}
       /* hero */
@@ -115,7 +115,7 @@ const merch = [
       .note p{font:700 clamp(12px,1.1vw,14px)/1.4 var(--font-body);max-width:46ch}
       .store{margin-top:clamp(28px,3.5vw,48px);border-radius:20px;overflow:hidden}.store img{width:100%;height:auto}
       /* about */
-      .about{background:var(--paper);border-radius:0 0 100px 100px;margin-top:-100px;padding:calc(100px + clamp(60px,8vw,110px)) var(--m) clamp(50px,6vw,90px);position:relative}
+      .about{background:var(--paper);padding:clamp(70px,9vw,130px) var(--m) clamp(50px,6vw,90px);position:relative;z-index:1;will-change:transform}
       .menu-wrap{position:relative;z-index:3;background:var(--white);border-radius:0 0 100px 100px}
       .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end}
       .about h2{font-size:clamp(64px,8.6vw,124px)}
@@ -132,7 +132,7 @@ const merch = [
       .pl li{list-style:none}.pl svg{width:clamp(56px,7.5vw,108px);height:clamp(56px,7.5vw,108px);fill:var(--red);margin-bottom:clamp(14px,2vw,28px);transition:transform .3s}.pl li:hover svg{transform:translate(4px,-4px)}
       .pl p{font:700 clamp(14px,1.3vw,18px)/1.3 var(--font-body)}
       /* catering */
-      .cat{background:var(--paper);padding:clamp(40px,6.6vw,96px) var(--m);margin-top:-100px;padding-top:calc(100px + clamp(40px,6.6vw,96px))}
+      .cat{background:var(--paper);padding:clamp(40px,6.6vw,96px) var(--m);position:relative;z-index:2}
       .about{margin-bottom:0}
       .card{background:var(--white);border-radius:40px;padding:clamp(28px,4.3vw,62px)}
       .card h2{font-size:clamp(52px,9.7vw,140px);text-align:center;margin:clamp(32px,5vw,70px) 0}
@@ -177,8 +177,8 @@ const merch = [
         .cols{grid-template-columns:1fr}.cols>div{padding:24px 0!important}.cols>div+div{border-left:0;border-top:1px solid var(--red)}
         .mgrid{grid-template-columns:1fr}
         .fcols{grid-template-columns:1fr 1fr}.fcols>.logo-c{grid-column:1/-1}
-        .about,.cat,.menu-wrap{border-radius:0 0 48px 48px}.about,.cat{margin-top:-48px}
-        .about{padding-top:calc(48px + 60px)}.cat{padding-top:calc(48px + 40px)}
+        .menu-wrap{border-radius:0 0 48px 48px}
+        
       }
       @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rise{opacity:1;transform:none;transition:none}.btn,.pl svg{transition:none}}
     </style>
@@ -334,6 +334,12 @@ const merch = [
         if(d){d.textContent='New York, NY '+new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'America/New_York'});}
         var f=document.getElementById('footer'),s=document.getElementById('sheet');
         function fit(){document.querySelectorAll('[data-fit]').forEach(function(el){el.style.fontSize='100px';el.style.display='inline-block';var w=el.parentNode.clientWidth;el.style.fontSize=(100*w/el.offsetWidth*0.98)+'px';el.style.display='block';el.style.textAlign='center';});}
+        /* menu sheet slides up, revealing "Why bears" that stays put underneath */
+        var mw=document.querySelector('.menu-wrap'),ab=document.getElementById('about'),tick=false;
+        var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+        function under(){tick=false;if(!mw||!ab)return;var b=mw.getBoundingClientRect().bottom;ab.style.transform=(!calm&&b>0&&b<innerHeight)?'translateY('+(-b)+'px)':'';}
+        addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(under);}},{passive:true});
+        addEventListener('resize',under);
         function reveal(){
           fit();
           var h=f.offsetHeight;
