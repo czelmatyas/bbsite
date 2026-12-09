@@ -202,21 +202,20 @@ const merch = [
       .places{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center;margin-top:clamp(44px,4.4vw,63px)}
       .places h3{font:900 clamp(28px,3.06vw,44px)/.955 var(--font-label);letter-spacing:-.02em;text-transform:uppercase}
       .places-hint{font:400 clamp(16px,1.4vw,20px)/1.3 var(--font-head);margin-top:clamp(10px,1.2vw,16px)}
-      .places-list{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(18px,2vw,28px)}
-      .places-list button{font:400 clamp(14px,1.2vw,17px)/1.1 var(--font-copy);color:var(--red);background:transparent;border:2px solid var(--red);border-radius:999px;padding:.5em .85em;cursor:pointer;transition:background .15s,color .15s}
-      .places-list button.on,.places-list button:hover,.places-list button:focus-visible{background:var(--red);color:#fff}
       .city-map{position:relative;width:100%;max-width:620px;justify-self:end}
       .city-map img{display:block;width:100%;height:auto}
       .spot{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;border-radius:24px;z-index:1}
       .spot.on{z-index:3}
-      .spot::before{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--note);box-shadow:0 0 0 3px #fff,0 0 0 3px #fff;animation:ping 2.4s ease-out infinite}
-      .spot.on::before{animation:none;transform:scale(1.25)}
-      @keyframes ping{0%{box-shadow:0 0 0 3px #fff,0 0 0 3px rgba(245,33,48,.55)}70%,100%{box-shadow:0 0 0 3px #fff,0 0 0 16px rgba(245,33,48,0)}}
-      .tip{position:absolute;left:50%;bottom:calc(50% + 14px);white-space:nowrap;background:var(--note);color:#fff;font:400 clamp(13px,1.25vw,18px)/1.1 var(--font-copy);padding:.55em .75em;border-radius:.45em;pointer-events:none;opacity:0;transform:translate(-14px,8px) scale(.85) rotate(-2deg);transform-origin:14px 100%;transition:opacity .15s,transform .3s cubic-bezier(.2,.9,.25,1.3)}
-      .spot.r .tip{left:auto;right:50%;transform:translate(14px,8px) scale(.85) rotate(2deg);transform-origin:calc(100% - 14px) 100%}
-      .spot.on .tip{opacity:1;transform:translate(-14px,0) scale(1) rotate(-2deg)}
-      .spot.r.on .tip{transform:translate(14px,0) scale(1) rotate(2deg)}
-      /* catering */
+      /* map pin: its tip sits on the centre of the hotspot; it lifts when its place is active */
+      .city-map{--pw:clamp(20px,2vw,28px)}
+      .pin{position:absolute;left:50%;top:50%;width:var(--pw);height:auto;overflow:visible;transform:translate(-50%,-100%);transform-origin:50% 100%;transition:transform .3s cubic-bezier(.2,.9,.25,1.4);filter:drop-shadow(0 2px 0 rgba(120,0,10,.25))}
+      .pin path{fill:var(--note);stroke:#fff;stroke-width:2}.pin circle{fill:#fff}
+      .spot:hover .pin,.spot.on .pin{transform:translate(-50%,-100%) translateY(-4px) scale(1.2)}
+      /* note: beside the pin head, to the right (left for spots on the right of the map) */
+      .tip{position:absolute;top:calc(50% - var(--pw) * 1.05);left:calc(50% + var(--pw) * .75);white-space:nowrap;background:var(--note);color:#fff;font:400 clamp(13px,1.25vw,18px)/1.1 var(--font-copy);padding:.55em .75em;border-radius:.45em;pointer-events:none;opacity:0;transform:translate(-6px,-50%) scale(.85) rotate(-2deg);transform-origin:0 50%;transition:opacity .15s,transform .3s cubic-bezier(.2,.9,.25,1.3)}
+      .spot.r .tip{left:auto;right:calc(50% + var(--pw) * .75);transform:translate(6px,-50%) scale(.85) rotate(2deg);transform-origin:100% 50%}
+      .spot.on .tip{opacity:1;transform:translate(0,-50%) scale(1) rotate(-2deg)}
+      .spot.r.on .tip{transform:translate(0,-50%) scale(1) rotate(2deg)}      /* catering */
       .cat{padding:clamp(28px,3.9vw,56px) 0;position:relative;z-index:2}
       .about{margin-bottom:0}
       .card{background:var(--white);border-radius:40px;padding:clamp(28px,2.5vw,36px) clamp(20px,4.3vw,62px) clamp(40px,4.3vw,62px)}
@@ -269,7 +268,7 @@ const merch = [
         
         
       }
-      @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rise{opacity:1;transform:none;transition:none}.btn,.spot::before,.tip{transition:none;animation:none}}
+      @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rise{opacity:1;transform:none;transition:none}.btn,.pin,.tip{transition:none;animation:none}}
       /* desktop header (Figma "Frame 427319787"): white date pill; nav buttons get a bubble on hover */
       @media (min-width:1024px){
         .dateline{justify-self:start;width:100%;max-width:549px;background:#fff;color:var(--red);border-radius:7.25px;padding:6.3px 13.6px;font:700 clamp(13px,1.26vw,18px)/1.15 var(--font-head);letter-spacing:0}
@@ -400,15 +399,13 @@ const merch = [
           <div class="places">
             <div class="places-copy">
               <h3>Places to eat<br />your burrito</h3>
-              <p class="places-hint">Point at the city to find a spot.</p>
-              <ul class="places-list">
-                {places.map((p, i) => <li><button type="button" data-spot={i}>{p.t}</button></li>)}
-              </ul>
+              <p class="places-hint">Point at a pin to find a spot.</p>
             </div>
             <div class="city-map">
               <img src="/v3/city.webp" alt="Illustrated city block with a bus, a museum with a rooftop patio, a park, and apartment buildings" width="1799" height="1664" loading="lazy" />
               {places.map((p, i) => (
                 <button type="button" class={`spot${p.x + p.w / 2 > 60 ? " r" : ""}`} data-spot={i} aria-label={p.t} style={`left:${p.x}%;top:${p.y}%;width:${p.w}%;height:${p.h}%`}>
+                  <svg class="pin" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1C6 1 1 5.8 1 11.8 1 19.9 12 31 12 31s11-11.1 11-19.2C23 5.8 18 1 12 1z" /><circle cx="12" cy="11.8" r="4" /></svg>
                   <span class="tip" aria-hidden="true">{p.t}</span>
                 </button>
               ))}
@@ -579,7 +576,7 @@ const merch = [
           c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();st.style.left=(e.clientX-r.left)+'px';st.style.top=(e.clientY-r.top)+'px';});
           paint(false);})();
         (function(){
-          var spots=[].slice.call(document.querySelectorAll('.spot')),chips=[].slice.call(document.querySelectorAll('.places-list button'));
+          var spots=[].slice.call(document.querySelectorAll('.spot')),chips=[];
           if(!spots.length)return;var cur=-1;
           function set(i){cur=i;spots.concat(chips).forEach(function(el){el.classList.toggle('on',+el.dataset.spot===i);});}
           spots.concat(chips).forEach(function(el){var i=+el.dataset.spot;
