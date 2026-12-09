@@ -270,6 +270,22 @@ const merch = [
         
       }
       @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rise{opacity:1;transform:none;transition:none}.btn,.pin{transition:none}}
+      /* desktop header (Figma "Frame 427319787"): white date pill, white nav pills, plain ORDER */
+      @media (min-width:1024px){
+        .dateline{justify-self:start;width:100%;max-width:549px;background:#fff;color:var(--red);border-radius:7.25px;padding:6.3px 13.6px;font:700 clamp(13px,1.26vw,18px)/1.15 var(--font-head);letter-spacing:0}
+        nav.nav{gap:10px}
+        nav.nav a{font-size:clamp(13px,1.26vw,18px);line-height:1.15;letter-spacing:0;padding:6.3px 13.6px;background:#fff;color:var(--red)}
+        nav.nav a:not(.order)::after{display:none}
+        nav.nav a:not(.order):hover,nav.nav a:not(.order):focus-visible{background:var(--paper)}
+        nav.nav a.order{background:var(--red);color:#fff;padding:9px 13.6px;box-shadow:inset 0 0 0 2px transparent;transition:background .2s,color .2s,box-shadow .2s}
+        nav.nav a.order:hover,nav.nav a.order:focus-visible{background:#fff;color:var(--red)}
+      }
+      @media (min-width:1024px) and (max-width:1279px){
+        nav.nav{flex-wrap:nowrap;gap:6px}
+        nav.nav a{white-space:nowrap;padding:6px 10px;font-size:clamp(12px,1.15vw,16px)}
+        nav.nav a.order{padding:8px 10px}
+        .dateline{font-size:clamp(12px,1.15vw,16px)}
+      }
       /* tablet & phone (≤1023px): logo left, hamburger right */
       .burger{display:none}
       @media (max-width:1023px){
@@ -298,11 +314,11 @@ const merch = [
     <div class="ticker"><div class="tk"><span>Open Now</span><span>380 Broome St, New York</span><a href={ORDER_URL}>Order Pickup Online</a><span>Hours: 8am-4pm M-F, 9am-4pm S-S</span><span class="cp" aria-hidden="true"><span>Open Now</span><span>380 Broome St, New York</span><a href={ORDER_URL} tabindex="-1">Order Pickup Online</a><span>Hours: 8am-4pm M-F, 9am-4pm S-S</span></span><span class="cp" aria-hidden="true"><span>Open Now</span><span>380 Broome St, New York</span><a href={ORDER_URL} tabindex="-1">Order Pickup Online</a><span>Hours: 8am-4pm M-F, 9am-4pm S-S</span></span></div><div class="tk" aria-hidden="true"><span class="cp" aria-hidden="true"><span>Open Now</span><span>380 Broome St, New York</span><a href={ORDER_URL} tabindex="-1">Order Pickup Online</a><span>Hours: 8am-4pm M-F, 9am-4pm S-S</span></span><span class="cp" aria-hidden="true"><span>Open Now</span><span>380 Broome St, New York</span><a href={ORDER_URL} tabindex="-1">Order Pickup Online</a><span>Hours: 8am-4pm M-F, 9am-4pm S-S</span></span><span class="cp" aria-hidden="true"><span>Open Now</span><span>380 Broome St, New York</span><a href={ORDER_URL} tabindex="-1">Order Pickup Online</a><span>Hours: 8am-4pm M-F, 9am-4pm S-S</span></span></div></div>
     <div class="sheet" id="sheet">
               <header class="top">
-          <p class="dateline" id="dateline">New York, NY</p>
+          <p class="dateline">New York, NY <span id="dl-day"></span><br /><span id="dl-date"></span></p>
           <a class="logo" href="#top" aria-label="BurritoBear — home"><img class="lt" src="/v3/logo-type.svg" alt="" width="173" height="64" /><img class="lb" src="/v3/logo-bear.svg" alt="" width="50" height="53" /></a>
           <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><i></i><i></i><i></i></button>
           <nav class="nav" id="site-nav" aria-label="Primary">
-            <a href="#about">About</a><a href="#menu">Menu</a><a href="#catering">Catering</a><a href="#merch">Merch</a>
+            <a href="#menu">Menu</a><a href="#about">About</a><a href="#catering">Catering</a><a href="#merch">Merch</a>
             <a class="order" href={ORDER_URL}>Order</a>
           </nav>
         </header>
@@ -450,8 +466,8 @@ const merch = [
     <script is:inline>
       document.documentElement.classList.add('js');
       (function(){
-        var d=document.getElementById('dateline');
-        if(d){d.textContent='New York, NY '+new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'America/New_York'});}
+        var dd=document.getElementById('dl-day'),dt=document.getElementById('dl-date'),now=new Date(),tz={timeZone:'America/New_York'};
+        if(dd&&dt){dd.textContent=now.toLocaleDateString('en-US',Object.assign({weekday:'long'},tz))+',';dt.textContent=now.toLocaleDateString('en-US',Object.assign({month:'long',day:'numeric',year:'numeric'},tz));}
         var f=document.getElementById('footer'),s=document.getElementById('sheet');
         /* One size for every section title: the longest word of any title just fits the narrowest title column. */
         function fitTitles(){
