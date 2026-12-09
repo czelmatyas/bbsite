@@ -68,7 +68,8 @@ const merch = [
       .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
       .edge{position:absolute;left:0;right:0;bottom:-3px;height:24px;background:url(/v2/scallop-bottom.png) center bottom/auto 100% repeat-x;pointer-events:none}
       @media (min-width:1255px){.edge{height:auto;aspect-ratio:1254/24;background-size:100% 100%}}
-      .big{font-family:var(--font-label);font-weight:900;line-height:.86;letter-spacing:-.02em;text-transform:uppercase}
+      /* section titles: one shared size (set by fitTitles() so the longest word fills its column), all left-aligned */
+      .big{font-family:var(--font-label);font-weight:900;font-size:var(--title,clamp(56px,12.4vw,178px));line-height:.86;letter-spacing:-.02em;text-transform:uppercase;text-align:left}
       .label{font:800 13px/1 var(--font-label);letter-spacing:.06em;text-transform:uppercase}
       .btn{display:inline-flex;align-items:center;gap:10px;font:700 14px/1 var(--font-head);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;padding:15px 20px;border-radius:7.25px;background:var(--red);color:#fff;border:2px solid var(--red);transition:transform .2s,background .2s,color .2s}
       .btn:hover{transform:translateY(-2px)}
@@ -121,7 +122,7 @@ const merch = [
       .bear video{width:clamp(180px,24vw,340px);height:auto;border-radius:20px}
       /* menu */
       .menu{position:relative;z-index:1;background:#fff;border-radius:clamp(28px,4vw,56px);margin-top:calc(-1*clamp(28px,4vw,56px));padding:clamp(40px,4.5vw,64px) var(--m) clamp(48px,6vw,84px)}
-      .menu h2{font-size:17.4vw;text-align:center;margin-left:calc(var(--m) * -1);margin-right:calc(var(--m) * -1);white-space:nowrap;margin-bottom:clamp(36px,7vw,100px)}
+      .menu h2{margin-bottom:clamp(36px,7vw,100px)}
       .scal{width:100%;aspect-ratio:1254/24;background:url(/v2/scallop-top.png) center/100% 100% no-repeat}
             .scal.up{background-image:url(/v2/scallop-bottom.png)}
             .feat{display:grid;grid-template-columns:1fr 3px 1fr;padding:clamp(24px,2.1vw,30px) 0}
@@ -156,7 +157,6 @@ const merch = [
       .col-r::before{left:0}.col-l::before{right:0}
       .lead{display:flex;align-items:flex-start;gap:clamp(10px,1.2vw,17px)}.dropcap{flex:none;width:clamp(48px,5.7vw,82px);height:auto}
       .col-l{position:relative;padding-right:clamp(16px,2.5vw,40px);display:flex;align-items:center}
-      .about h2{font-size:clamp(64px,8.6vw,124px)}
       .lead{font:700 clamp(18px,2.2vw,30px)/1.15 var(--font-head);margin-top:clamp(14px,1.6vw,22px);max-width:20em}
       .forest{width:100%;height:auto}
       .rowb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,2.5vw,40px);align-items:stretch;margin-top:clamp(24px,3.5vw,52px)}
@@ -180,7 +180,7 @@ const merch = [
       @media (hover:none){.stk{left:auto;top:auto;right:12px;bottom:12px;opacity:1;transform:rotate(-9deg)}.factcard .stk{transform:rotate(-9deg)}}
       /* about: newspaper grid */
       .about .kick{display:flex;justify-content:space-between;font:800 12px/1 var(--font-label);letter-spacing:.14em;text-transform:uppercase;padding:14px 0 18px}
-      .about h2.big{font-size:14.2vw;white-space:nowrap;text-align:center;margin:0 calc(var(--m) * -1);line-height:.84;padding:.04em 0 .1em}
+      .about h2.big{padding:.04em 0 .1em}
       .about .hair{margin:clamp(14px,1.6vw,22px) 0 0}
       .np{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,5fr);margin-top:clamp(22px,3vw,44px)}
       .np>div{position:relative;padding:0 clamp(16px,2.4vw,36px);display:flex;flex-direction:column}
@@ -207,8 +207,7 @@ const merch = [
       .cat{padding:clamp(28px,3.9vw,56px) 0;position:relative;z-index:2}
       .about{margin-bottom:0}
       .card{background:var(--white);border-radius:40px;padding:clamp(28px,2.5vw,36px) clamp(20px,4.3vw,62px) clamp(40px,4.3vw,62px)}
-      .card h2{font-size:clamp(64px,13.9vw,200px);line-height:.86;letter-spacing:-.02em}
-      .cols{display:grid;grid-template-columns:minmax(0,1fr) 3px minmax(0,1fr) 3px minmax(0,1fr);gap:clamp(16px,2.3vw,33px);margin-top:clamp(40px,7.8vw,112px)}
+            .cols{display:grid;grid-template-columns:minmax(0,1fr) 3px minmax(0,1fr) 3px minmax(0,1fr);gap:clamp(16px,2.3vw,33px);margin-top:clamp(40px,7.8vw,112px)}
       .cols>.cr{background:var(--red);border-radius:999px}
       .cols h3{font:900 clamp(26px,3.06vw,44px)/.955 var(--font-label);letter-spacing:-.02em;text-transform:uppercase;margin-bottom:clamp(16px,1.9vw,27px)}
       .cols ul{list-style:none;display:grid;gap:clamp(12px,1.3vw,19px)}.cols li{display:grid;grid-template-columns:16px 1fr;gap:12px;align-items:center;font:400 clamp(16px,1.67vw,24px)/1.083 var(--font-copy)}
@@ -219,7 +218,7 @@ const merch = [
       .cta{margin-top:clamp(40px,7.8vw,112px)}
       /* merch */
       .merch{padding:0 var(--m) calc(clamp(60px,6.5vw,94px) + 24px)}
-      .merch h2{font-size:clamp(64px,13.9vw,200px);line-height:.86;letter-spacing:-.02em;margin-bottom:clamp(28px,3vw,43px)}
+      .merch h2{margin-bottom:clamp(28px,3vw,43px)}
       .mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.8vw,40px)}
       .mph{overflow:hidden;border-radius:20px;transform:translateZ(0)}.mgrid img{display:block;width:100%;aspect-ratio:421/390;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}.mgrid article:hover .mph img,.mgrid article:focus-within .mph img{transform:scale(1.08)}@media (prefers-reduced-motion:reduce){.mgrid img{transition:none}.mgrid article:hover .mph img{transform:none}}
       .mrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:clamp(14px,1.4vw,20px)}
@@ -444,6 +443,21 @@ const merch = [
         var d=document.getElementById('dateline');
         if(d){d.textContent='New York, NY '+new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'America/New_York'});}
         var f=document.getElementById('footer'),s=document.getElementById('sheet');
+        /* One size for every section title: the longest word of any title just fits the narrowest title column. */
+        function fitTitles(){
+          var hs=[].slice.call(document.querySelectorAll('h2.big'));if(!hs.length)return;
+          var root=document.documentElement,best=Infinity;
+          root.style.setProperty('--title','100px');
+          hs.forEach(function(h){
+            var avail=h.clientWidth;if(!avail)return;
+            h.textContent.trim().split(/\s+/).forEach(function(w){
+              var t=document.createElement('span');t.textContent=w;t.style.cssText='display:inline-block;white-space:nowrap;position:absolute;visibility:hidden';
+              h.appendChild(t);var ww=t.getBoundingClientRect().width;h.removeChild(t);
+              if(ww>0)best=Math.min(best,100*avail/ww);
+            });
+          });
+          if(isFinite(best))root.style.setProperty('--title',Math.floor(best*0.98)+'px');else root.style.removeProperty('--title');
+        }
         function fit(){var sp=document.querySelectorAll('[data-fit]');if(!sp.length)return;var a=sp[0];a.style.fontSize='100px';a.style.display='inline-block';var W=f.clientWidth*0.838;var fs=100*W/a.offsetWidth;a.style.display='block';sp.forEach(function(el){el.style.fontSize=fs+'px';el.style.display='block';el.style.textAlign='center';});}
         /* menu sheet slides up, revealing "Why bears" that stays put underneath */
         var mw=document.querySelector('.menu-wrap'),ab=document.getElementById('about'),tick=false;
@@ -452,7 +466,7 @@ const merch = [
         addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(under);}},{passive:true});
         addEventListener("resize",under);under();
         function reveal(){
-          fit();
+          fitTitles();fit();
           var im=f.querySelector('.word img'),hd=document.querySelector('header.top');
           f.style.minHeight='';if(im&&hd){im.style.height='0';var nw=f.offsetHeight,nat=im.parentNode.clientWidth*428/1344,tg=innerHeight-hd.offsetHeight-nw;im.style.height=Math.max(40,Math.min(nat,tg))+'px';}
           f.style.minHeight='';if(hd&&f.offsetHeight<innerHeight-hd.offsetHeight)f.style.minHeight=(innerHeight-hd.offsetHeight)+'px';
