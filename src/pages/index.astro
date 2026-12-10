@@ -120,6 +120,7 @@ const merch = [
       .gs::after{content:"";position:absolute;inset:0;-webkit-mask:var(--img) center/100% 100% no-repeat;mask:var(--img) center/100% 100% no-repeat;background:linear-gradient(115deg,rgba(255,255,255,0) calc(var(--sh,30%) - 14%),rgba(255,255,255,.55) var(--sh,30%),rgba(255,255,255,0) calc(var(--sh,30%) + 14%));mix-blend-mode:soft-light}
       .gs-arrow{right:1.2%;top:-.5%;width:19.5%}
       .gs-bear{left:-6.7%;bottom:calc(-1*clamp(30px,6vw,86px));width:26.2%}
+      .gs-bear::after{display:none}
       .zig{display:none;position:absolute;right:calc(var(--m) - 6px);bottom:clamp(0px,1vw,14px);width:clamp(110px,20vw,290px);z-index:2}
       .bear{display:flex;align-items:flex-end;margin-top:clamp(10px,2vw,30px);position:relative;z-index:1}
       .bear video{width:clamp(180px,24vw,340px);height:auto;border-radius:20px}
