@@ -61,6 +61,8 @@ const merch = [
       html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
       body{background:var(--red);color:var(--red);font:700 18px/1.4 var(--font-body);overflow-x:clip}
       a{color:inherit}
+      /* no blue selection flash when clicking / double-clicking interactive things */
+      a,button,summary,.btn,.pin,.tip,.factcard,.stk,.burger,.gs,.sg,.board,nav,.logo,.ticker,figure,img,video{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
       img,video{display:block;max-width:100%}
       :focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
       .skip{position:absolute;left:-999px;top:8px;background:var(--red);color:#fff;padding:8px 14px;border-radius:8px;z-index:99}.skip:focus{left:8px}
@@ -100,7 +102,7 @@ const merch = [
       nav.nav{display:flex;gap:6px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
       nav.nav a{--nx:13px;position:relative;font:700 clamp(11px,1.1vw,16px)/1.125 var(--font-head);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:12px 14px;border-radius:7.25px;transition:background .2s,color .2s}
       nav.nav a:not(.order)::after{content:"";position:absolute;left:var(--nx);right:var(--nx);bottom:6px;height:3px;border-radius:999px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .22s ease-out}nav.nav a:not(.order):hover::after,nav.nav a:not(.order):focus-visible::after{transform:scaleX(1)}
-      nav.nav a.order{background:#fff;color:var(--red)}nav.nav a.order:hover{background:var(--paper)}
+      nav.nav a.order{background:#fff;color:var(--red)}nav.nav a.order:hover{background:#fde8e9}
       /* hero: red, white sign, white stripes (v3) */
       .hero{position:relative;background:var(--red);color:#fff;overflow:hidden;margin-top:calc(-1*clamp(28px,4vw,56px));padding:calc(clamp(40px,8vw,115px) + clamp(28px,4vw,56px)) var(--m) calc(clamp(60px,10.8vw,155px) + clamp(28px,4vw,56px))}
       .stripe{position:absolute;top:-26px;bottom:-9px;height:auto;pointer-events:none;z-index:0}
