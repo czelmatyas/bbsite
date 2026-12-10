@@ -158,7 +158,7 @@ const merch = [
       .drinks ul{margin-bottom:26px}
       .drinks p{font:400 clamp(12px,1.1vw,16px)/1.125 var(--font-head);letter-spacing:.06em}
       .menu .order-btn{margin-top:clamp(20px,2.1vw,30px)}
-      .store{margin-top:clamp(40px,5.6vw,81px);border-radius:20px;overflow:hidden}.store img{width:100%;height:auto;}
+      .store{position:relative;margin-top:clamp(40px,5.6vw,81px);border-radius:20px;overflow:hidden}.store::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px var(--red);pointer-events:none}.store img{width:100%;height:auto;}
       /* burrito bento: one large tile left, two stacked right  */
       .bento{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(12px,1.7vw,24px);aspect-ratio:1248/720;margin-top:clamp(40px,5.6vw,81px)}
       .bento .ph:first-child{grid-row:1/3}
